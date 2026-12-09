@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VelkarisRPG | Ranks, Auras and Boosters</title>
+<meta name="description" content="VelkarisRPG is a Minecraft RPG server: mine, farm, fish and clear dungeons. Support the server with ranks, auras and boosters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:oklch(0.16 0.028 205);
+  --bg2:oklch(0.21 0.032 205);
+  --line:oklch(0.34 0.045 200);
+  --text:oklch(0.95 0.018 150);
+  --mute:oklch(0.76 0.035 190);
+  --ember:oklch(0.88 0.21 128);
+  --ember-d:oklch(0.62 0.18 140);
+  --gold:oklch(0.76 0.19 30);
+  --ok:oklch(0.78 0.15 150);
+  --no:oklch(0.55 0.04 30);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --head:'Pixelify Sans',ui-monospace,monospace;
+  --body:'Hanken Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing:.01em}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--gold);color:#000;padding:.5rem 1rem;z-index:99}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;gap:1.25rem;padding-block:.75rem}
+.logo{font:700 1.5rem var(--head);text-decoration:none;letter-spacing:.04em}
+.logo b{color:var(--ember);font-weight:700}
+nav{display:flex;gap:1.5rem;margin-left:auto}
+nav a{font-weight:500;text-decoration:none;color:var(--mute);transition:color .2s}
+nav a:hover{color:var(--text)}
+.ip{font:500 .95rem var(--head);border:1px solid var(--line);background:var(--bg2);color:var(--gold);padding:.5rem .9rem;cursor:pointer;display:inline-flex;gap:.6rem;align-items:center}
+.ip:hover{border-color:var(--gold)}
+@media(max-width:760px){nav{display:none}.ip{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(3.5rem,9vw,7rem) clamp(3rem,6vw,5rem);border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 40%;height:90%;background:radial-gradient(closest-side,oklch(0.88 0.21 128 / .18),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative}
+.eyebrow{font:500 .9rem var(--head);color:var(--ember);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
+h1{font-size:clamp(2.8rem,7vw,5.6rem)}
+h1 em{font-style:normal;color:var(--ember)}
+.lede{max-width:46ch;color:var(--mute);font-size:1.15rem;margin-top:1.5rem}
+.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.btn{font:700 1rem var(--head);letter-spacing:.04em;text-decoration:none;border:0;cursor:pointer;padding:.9rem 1.5rem;background:var(--ember);color:oklch(0.17 0.04 150);box-shadow:0 4px 0 var(--ember-d);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ember-d)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ember-d)}
+.btn.alt{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.alt:hover{box-shadow:inset 0 0 0 2px var(--text)}
+.strata{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;aspect-ratio:14/12;image-rendering:pixelated}
+.strata i{display:block;opacity:0;transform:scale(.6);animation:pop .5s var(--ease) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.strata{max-width:420px}}
+
+/* sections */
+section{padding-block:clamp(3.5rem,7vw,6rem)}
+.sec-head{max-width:60ch;margin-bottom:2.5rem}
+.sec-head h2{font-size:clamp(2rem,4.5vw,3.2rem)}
+.sec-head p{color:var(--mute);margin-top:.9rem}
+
+/* ranks table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--bg2)}
+table{border-collapse:collapse;width:100%;min-width:1040px}
+th,td{padding:.8rem .9rem;text-align:center;border-bottom:1px solid var(--line);font-size:.95rem}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg2);color:var(--mute);min-width:190px;z-index:1}
+thead th{padding-block:1.4rem 1rem;vertical-align:bottom}
+.tag{display:inline-block;font:700 1.05rem var(--head);padding:.3rem .7rem;border:2px solid currentColor;letter-spacing:.06em}
+td.y{color:var(--ok);font-weight:700}
+td.n{color:var(--no)}
+td.top,th.top{background:color-mix(in oklch,var(--gold) 7%,var(--bg2))}
+.price{font:700 1.5rem var(--head)}
+.price small{display:block;font:400 .8rem var(--body);color:var(--mute)}
+tfoot td{border-bottom:0;padding-block:1.2rem}
+.pick{width:100%;font:700 .95rem var(--head);padding:.7rem .5rem;background:transparent;color:var(--text);border:2px solid var(--line);cursor:pointer;transition:all .2s var(--ease)}
+.pick:hover{border-color:var(--ember);color:var(--ember)}
+.pick[aria-pressed=true]{background:var(--ember);color:oklch(0.17 0.04 150);border-color:var(--ember)}
+.cur{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem;color:var(--mute);font-size:.95rem}
+select,input[type=text]{font:500 1rem var(--body);background:var(--bg);color:var(--text);border:2px solid var(--line);padding:.6rem .8rem}
+select:focus,input:focus{border-color:var(--gold);outline:none}
+
+/* auras */
+.auras{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line)}
+.aura{padding:1.6rem 1.3rem 1.4rem;border-right:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:.5rem}
+.aura:last-child{border-right:0;background:color-mix(in oklch,var(--gold) 8%,var(--bg2))}
+.orb{width:44px;height:44px;border:3px solid;display:grid;place-items:center;font:700 1.1rem var(--head);margin-bottom:.5rem}
+.aura h3{font-size:1.15rem}
+.aura .big{font:700 1.7rem var(--head)}
+.aura p{color:var(--mute);font-size:.9rem;flex:1}
+@media(max-width:1000px){.auras{grid-template-columns:repeat(2,1fr)}.aura{border-bottom:1px solid var(--line)}}
+@media(max-width:520px){.auras{grid-template-columns:1fr}}
+
+/* boosters */
+.boost{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.opts{display:grid;gap:.7rem}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border:2px solid var(--line);background:var(--bg2);cursor:pointer;font:500 1.05rem var(--body);color:var(--text);text-align:left;transition:border-color .2s}
+.opt:hover{border-color:var(--mute)}
+.opt[aria-pressed=true]{border-color:var(--ember)}
+.opt span:first-child{font:700 1.2rem var(--head)}
+.save{color:var(--ok);font-size:.85rem;margin-left:.6rem}
+.facts{display:grid;gap:1.1rem;list-style:none;padding:0}
+.facts li{padding-left:1.3rem;position:relative;color:var(--mute)}
+.facts li::before{content:"";position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;background:var(--ember)}
+.facts strong{color:var(--text);display:block}
+@media(max-width:860px){.boost{grid-template-columns:1fr}}
+
+/* order bar */
+#order{position:sticky;bottom:0;z-index:15;background:var(--bg2);border-top:2px solid var(--ember);transform:translateY(110%);transition:transform .4s var(--ease)}
+#order.on{transform:none}
+#order .wrap{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding-block:1rem}
+#sum{flex:1;min-width:220px}
+#sum b{font-family:var(--head)}
+#total{font:700 1.5rem var(--head);color:var(--gold)}
+#user{width:220px}
+#msg{color:var(--no);font-size:.85rem;width:100%;display:none}
+
+footer{border-top:1px solid var(--line);padding-block:2.5rem;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.strata i{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#ranks">Skip to the store</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Velkaris<b>RPG</b></a>
+    <nav aria-label="Store">
+      <a href="#ranks">Ranks</a><a href="#auras">Auras</a><a href="#boosters">Boosters</a>
+    </nav>
+    <button class="ip" id="ip" type="button" aria-label="Copy server address"><span id="ipText">play.velkarisrpg.net</span><span aria-hidden="true">copy</span></button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Minecraft RPG server</p>
+      <h1>Dig deeper.<br><em>Hit harder.</em></h1>
+      <p class="lede">Mine ore, grow crops, fish the lake and take a party into the dungeons. Every purchase keeps the server running and speeds up your climb. Nothing here locks content, it only makes the grind kinder.</p>
+      <div class="cta"><a class="btn" href="#ranks">Browse ranks</a><a class="btn alt" href="#boosters">Server boosters</a></div>
+    </div>
+    <div class="strata" id="strata" aria-hidden="true"></div>
+  </div>
+</div>
+
+<section id="ranks">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Ranks</h2>
+      <p>One payment, yours for good. Each rank includes everything in the ones below it. Bought a rank before? Pick it below and you only pay the difference.</p>
+    </div>
+    <div class="cur"><label for="have">Rank I already own</label>
+      <select id="have"><option value="-1">None</option></select></div>
+    <div class="tablewrap">
+      <table id="rt"><caption class="skip">Rank comparison</caption></table>
+    </div>
+  </div>
+</section>
+
+<section id="auras" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Auras</h2>
+      <p>Permanent boosts for your account. Buy once, keep forever. They stack with your rank.</p>
+    </div>
+    <div class="auras" id="aurasGrid"></div>
+  </div>
+</section>
+
+<section id="boosters">
+  <div class="wrap boost">
+    <div>
+      <div class="sec-head" style="margin-bottom:1.5rem">
+        <h2>Global Booster</h2>
+        <p>Double drops for the whole server while it runs. Your name goes on the boss bar.</p>
+      </div>
+      <div class="opts" id="boostOpts" role="group" aria-label="Booster length"></div>
+    </div>
+    <ul class="facts">
+      <li><strong>Everyone online benefits</strong>Not just you. Friends mining next to you get the same boost.</li>
+      <li><strong>+100% drop chances</strong>Dungeon mobs, fishing, sea creatures, mining and farming finds.</li>
+      <li><strong>Your name in lights</strong>A boss bar and an announcement credit whoever started it.</li>
+      <li><strong>Time stacks</strong>Buy while a booster is active and the time is added on top.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<div id="order" aria-live="polite">
+  <div class="wrap">
+    <div id="sum"></div>
+    <label class="skip" for="user">Minecraft username</label>
+    <input id="user" type="text" placeholder="Minecraft username" maxlength="16" autocomplete="off" spellcheck="false">
+    <span id="total"></span>
+    <button class="btn" id="go" type="button">Checkout</button>
+    <button class="btn alt" id="clear" type="button">Clear</button>
+    <p id="msg" role="alert"></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>VelkarisRPG is not affiliated with Mojang or Microsoft. Purchases are digital and delivered in game.</span>
+    <span>Questions? Ask staff on the server.</span>
+  </div>
+</footer>
+
+<script>
+/* ---- CONFIG: edit these, nothing else needed ---- */
+const CONFIG = {
+  ip: 'play.velkarisrpg.net',
+  currency: '€',
+  // Your payment provider's checkout page (Tebex, PayNow, Stripe Payment Links, ...).
+  // The selected items and username are appended as ?items=...&user=...
+  checkoutUrl: 'https://example.com/checkout'
+};
+
+const RANKS = [
+  {id:'vip',     name:'[VIP]',     price:4.99,  c:'oklch(0.78 0.17 145)', mult:'x1.10', sack:'+10%',  crates:3,  list:10, vault:2},
+  {id:'vipp',    name:'[VIP+]',    price:9.99,  c:'oklch(0.86 0.17 118)', mult:'x1.25', sack:'+20%',  crates:5,  list:15, vault:3},
+  {id:'mvp',     name:'[MVP]',     price:19.99, c:'oklch(0.82 0.11 205)', mult:'x1.40', sack:'+35%',  crates:7,  list:20, vault:4},
+  {id:'mvpp',    name:'[MVP+]',    price:29.99, c:'oklch(0.8 0.12 220)',  mult:'x1.60', sack:'+50%',  crates:10, list:30, vault:5},
+  {id:'mvppp',   name:'[MVP++]',   price:44.99, c:'oklch(0.8 0.15 75)',   mult:'x1.80', sack:'+75%',  crates:15, list:45, vault:6},
+  {id:'mvpppp',  name:'[MVP+++]',  price:64.99, c:'oklch(0.86 0.15 95)',  mult:'x2.00', sack:'+100%', crates:25, list:50, vault:7},
+  {id:'custom',  name:'[CUSTOM]',  price:79.99, c:'oklch(0.9 0.1 90)',    mult:'x2.50', sack:'+125%', crates:35, list:75, vault:9}
+];
+/* feature rows: label, and the rank index that unlocks it */
+const FEATURES = [
+  ['Chat colours with /chatcolor',0],
+  ['/daily reward: Master Tokens and coins',0],
+  ['Shorter chat delay',0],
+  ['/miner, /farmer, /fisher shops anywhere',1],
+  ['/autosack: auto-sell when your sack is full',2],
+  ['/broadcast to everyone',2],
+  ['/fly in the hub',3],
+  ['/rankbooster: free daily global booster (1h, CUSTOM 2h)',5],
+  ['Your own custom prefix',6],
+  ['Your own join and leave messages',6]
+];
+const AURAS = [
+  {id:'blade',  n:'Blade Aura',  big:'+50%', sub:'damage',     d:'Against every mob. Swords, bows and wands.', p:14.99, c:'oklch(0.68 0.2 25)',  g:'D'},
+  {id:'coin',   n:'Coin Aura',   big:'+50%', sub:'coins',      d:'From mob kills, fishing and lootboxes.',     p:9.99,  c:'oklch(0.82 0.15 92)', g:'C'},
+  {id:'gem',    n:'Gem Aura',    big:'+1',   sub:'gem per kill',d:'Stacks with gem armour.',                    p:9.99,  c:'oklch(0.76 0.16 155)',g:'G'},
+  {id:'soul',   n:'Soul Aura',   big:'+1',   sub:'soul per kill',d:'More souls from every normal mob.',          p:9.99,  c:'oklch(0.78 0.1 215)', g:'S'},
+  {id:'xp',     n:'Experience Aura',big:'+50%',sub:'XP',       d:'Player level and every skill.',              p:9.99,  c:'oklch(0.85 0.16 125)',g:'X'},
+  {id:'all',    n:'Universal Aura',big:'All 5',sub:'in one',    d:'Every aura above, with a colour-cycling ring. Best value.', p:44.99, c:'oklch(0.9 0.05 85)', g:'U'}
+];
+const BOOST = [{d:1,p:7.99},{d:3,p:19.99,tag:'17% off'},{d:7,p:39.99,tag:'29% off'}];
+
+const $=s=>document.querySelector(s);
+const money=n=>CONFIG.currency+n.toFixed(2);
+const cart={rank:null,auras:new Set(),boost:null};
+
+/* strata art */
+(function(){
+  const g=$('#strata'),cols=[
+    'oklch(0.3 0.04 205)','oklch(0.26 0.04 205)','oklch(0.34 0.04 200)','oklch(0.23 0.035 210)'];
+  const ores=['oklch(0.88 0.21 128)','oklch(0.76 0.19 30)','oklch(0.85 0.12 205)','oklch(0.92 0.1 95)','oklch(0.72 0.17 160)'];
+  let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<14*12;i++){
+    const el=document.createElement('i');
+    const ore=r()<0.16;
+    el.style.background=ore?ores[Math.floor(r()*ores.length)]:cols[Math.floor(r()*cols.length)];
+    el.style.animationDelay=(i%14*18+Math.floor(i/14)*40)+'ms';
+    g.appendChild(el);
+  }
+})();
+
+/* ranks table */
+(function(){
+  const t=$('#rt'),have=$('#have');
+  RANKS.forEach((k,i)=>have.add(new Option(k.name,i)));
+  const head='<thead><tr><th scope="col"></th>'+RANKS.map((k,i)=>`<th scope="col" class="${i==6?'top':''}"><span class="tag" style="color:${k.c}">${k.name}</span></th>`).join('')+'</tr></thead>';
+  const val=(label,key,fmt=x=>x)=>`<tr><th scope="row">${label}</th>${RANKS.map((k,i)=>`<td class="${i==6?'top':''}">${fmt(k[key])}</td>`).join('')}</tr>`;
+  const feats=FEATURES.map(([l,from])=>`<tr><th scope="row">${l}</th>${RANKS.map((k,i)=>`<td class="${i>=from?'y':'n'} ${i==6?'top':''}"><span aria-hidden="true">${i>=from?'✓':'✕'}</span><span class="skip">${i>=from?'Yes':'No'}</span></td>`).join('')}</tr>`).join('');
+  t.insertAdjacentHTML('beforeend',head+'<tbody>'+
+    val('Coins and XP from everything','mult')+
+    val('Sack capacity bonus','sack')+
+    val('Daily reward lootboxes','crates')+
+    val('Bazaar listings','list')+
+    feats+'</tbody><tfoot><tr><td></td>'+RANKS.map((k,i)=>`<td class="${i==6?'top':''}"><div class="price" id="p${i}"></div><button class="pick" type="button" data-i="${i}" aria-pressed="false">Select</button></td>`).join('')+'</tr></tfoot>');
+  const price=i=>{const h=+have.value;if(i<=h)return null;return +(RANKS[i].price-(h>=0?RANKS[h].price:0)).toFixed(2)};
+  function paint(){
+    RANKS.forEach((k,i)=>{
+      const p=price(i),el=$('#p'+i),b=t.querySelector(`.pick[data-i="${i}"]`);
+      el.innerHTML=p==null?'<small>Owned</small>':money(p)+(+have.value>=0?'<small>upgrade</small>':'');
+      b.disabled=p==null;b.style.opacity=p==null?.35:1;
+      b.setAttribute('aria-pressed',cart.rank===i&&p!=null);
+    });
+    if(cart.rank!=null&&price(cart.rank)==null)cart.rank=null;
+    update();
+  }
+  t.addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b||b.disabled)return;
+    const i=+b.dataset.i;cart.rank=cart.rank===i?null:i;paint()});
+  have.addEventListener('change',paint);
+  window.rankPrice=price;paint();window.repaintRanks=paint;
+})();
+
+/* auras */
+$('#aurasGrid').innerHTML=AURAS.map(a=>`<div class="aura"><div class="orb" style="color:${a.c}" aria-hidden="true">${a.g}</div><h3>${a.n}</h3><div class="big" style="color:${a.c}">${a.big}<small style="font:400 .8rem var(--body);color:var(--mute)"> ${a.sub}</small></div><p>${a.d}</p><div class="price">${money(a.p)}</div><button class="pick" type="button" data-a="${a.id}" aria-pressed="false">Select</button></div>`).join('');
+$('#aurasGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;
+  const id=b.dataset.a;cart.auras.has(id)?cart.auras.delete(id):cart.auras.add(id);
+  document.querySelectorAll('#aurasGrid .pick').forEach(x=>x.setAttribute('aria-pressed',cart.auras.has(x.dataset.a)));update()});
+
+/* boosters */
+$('#boostOpts').innerHTML=BOOST.map((b,i)=>`<button class="opt" type="button" data-b="${i}" aria-pressed="false"><span>${b.d} ${b.d>1?'days':'day'}${b.tag?`<span class="save">${b.tag}</span>`:''}</span><span>${money(b.p)}</span></button>`).join('');
+$('#boostOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+  const i=+b.dataset.b;cart.boost=cart.boost===i?null:i;
+  document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===cart.boost));update()});
+
+/* order bar */
+function lines(){
+  const L=[];
+  if(cart.rank!=null)L.push({id:'rank:'+RANKS[cart.rank].id,n:RANKS[cart.rank].name+' rank',p:rankPrice(cart.rank)});
+  const all=cart.auras.has('all');
+  AURAS.forEach(a=>{if(cart.auras.has(a.id)&&!(all&&a.id!=='all'))L.push({id:'aura:'+a.id,n:a.n,p:a.p})});
+  if(cart.boost!=null){const b=BOOST[cart.boost];L.push({id:'booster:'+b.d+'d',n:b.d+'-day booster',p:b.p})}
+  return L;
+}
+function update(){
+  const L=lines(),o=$('#order');
+  o.classList.toggle('on',L.length>0);
+  $('#sum').innerHTML=L.map(x=>`<b>${x.n}</b> ${money(x.p)}`).join(' &nbsp;+&nbsp; ');
+  $('#total').textContent=money(L.reduce((s,x)=>s+x.p,0));
+}
+$('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.boost=null;
+  document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));update()};
+$('#go').onclick=()=>{
+  const u=$('#user').value.trim(),m=$('#msg');
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(u)){m.textContent='Enter your Minecraft username (3 to 16 letters, numbers or underscore).';m.style.display='block';$('#user').focus();return}
+  m.style.display='none';
+  const q=new URLSearchParams({items:lines().map(x=>x.id).join(','),user:u});
+  location.href=CONFIG.checkoutUrl+'?'+q;
+};
+$('#ipText').textContent=CONFIG.ip;
+$('#ip').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.ip);const s=$('#ipText'),o=s.textContent;s.textContent='Copied';setTimeout(()=>s.textContent=o,1400)}catch(e){}};
+</script>
+</body>
+</html>
