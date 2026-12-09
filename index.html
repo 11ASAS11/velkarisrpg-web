@@ -77,7 +77,7 @@ section{padding-block:clamp(3.5rem,7vw,6rem)}
 .ladder{display:grid;grid-template-columns:repeat(7,1fr);gap:.8rem;align-items:end;margin-bottom:2.5rem}
 .rk{--c:#fff;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;padding:1rem .7rem 1.1rem;border:2px solid color-mix(in oklch,var(--c) 70%,transparent);background:linear-gradient(180deg,color-mix(in oklch,var(--c) 22%,var(--bg2)),var(--bg2) 70%);box-shadow:0 0 0 1px oklch(0 0 0 / .25),0 14px 40px -18px var(--c);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .rk:hover{transform:translateY(-6px);box-shadow:0 0 0 1px oklch(0 0 0 / .25),0 22px 50px -14px var(--c)}
-.rk img{width:100%;max-width:168px;height:auto;aspect-ratio:1;filter:drop-shadow(0 10px 14px oklch(0.1 0.04 290 / .55))}
+.rk img{width:100%;max-width:190px;height:auto;margin:1.2rem 0 .6rem;image-rendering:pixelated}
 .rk h3{font-size:1.15rem;color:var(--c);letter-spacing:.06em}
 .rk .m{font:700 1.5rem var(--head);color:var(--text)}
 .rk .m small{display:block;font:500 .75rem var(--body);color:var(--mute)}
@@ -88,7 +88,7 @@ section{padding-block:clamp(3.5rem,7vw,6rem)}
 @media(max-width:1000px){.ladder{grid-template-columns:repeat(4,1fr);align-items:stretch}.rk{min-height:0!important}}
 @media(max-width:560px){.ladder{grid-template-columns:repeat(2,1fr)}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tag img{width:28px;height:28px;vertical-align:middle;margin-right:.35rem}
+.tag img{height:30px;width:auto;max-width:100%;image-rendering:pixelated;display:block;margin:auto}
 
 /* ranks table */
 .tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--bg2)}
@@ -96,7 +96,7 @@ table{border-collapse:collapse;width:100%;min-width:1040px}
 th,td{padding:.8rem .9rem;text-align:center;border-bottom:1px solid var(--line);font-size:.95rem}
 th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg2);color:var(--mute);min-width:190px;z-index:1}
 thead th{padding-block:1.4rem 1rem;vertical-align:bottom}
-.tag{display:inline-block;font:700 1.05rem var(--head);padding:.3rem .7rem;border:2px solid currentColor;letter-spacing:.06em}
+.tag{display:inline-block}
 td.y{color:var(--ok);font-weight:700}
 td.n{color:var(--no)}
 td.top,th.top{background:color-mix(in oklch,var(--gold) 7%,var(--bg2))}
@@ -303,9 +303,9 @@ const cart={rank:null,auras:new Set(),boost:null};
 (function(){
   const t=$('#rt'),have=$('#have');
   // ladder of rank tiles: each one a little taller than the one before
-  $('#ladder').innerHTML=RANKS.map((k,i)=>`<article class="rk${i==6?' best':''}" style="--c:${k.c};min-height:${300+i*24}px"><img src="img/rank-${k.id}.webp" alt="${k.name} rank emblem" width="168" height="168" loading="lazy"><h3 class="sr">${k.name}</h3><div class="m">${k.mult}<small>coins and XP</small></div><div class="price" id="lp${i}"></div><button class="pick" type="button" data-i="${i}" aria-pressed="false">Select</button></article>`).join('');
+  $('#ladder').innerHTML=RANKS.map((k,i)=>`<article class="rk${i==6?' best':''}" style="--c:${k.c};min-height:${300+i*24}px"><img src="img/rank-${k.id}.webp" alt="${k.name} rank emblem" loading="lazy"><h3 class="sr">${k.name}</h3><div class="m">${k.mult}<small>coins and XP</small></div><div class="price" id="lp${i}"></div><button class="pick" type="button" data-i="${i}" aria-pressed="false">Select</button></article>`).join('');
   RANKS.forEach((k,i)=>have.add(new Option(k.name,i)));
-  const head='<thead><tr><th scope="col"></th>'+RANKS.map((k,i)=>`<th scope="col" class="${i==6?'top':''}"><span class="tag" style="color:${k.c}"><img src="img/rank-${k.id}-sm.webp" alt="" width="28" height="28">${k.name}</span></th>`).join('')+'</tr></thead>';
+  const head='<thead><tr><th scope="col"></th>'+RANKS.map((k,i)=>`<th scope="col" class="${i==6?'top':''}"><span class="tag" style="color:${k.c}"><img src="img/rank-${k.id}.webp" alt="${k.name}" height="30"></span></th>`).join('')+'</tr></thead>';
   const val=(label,key,fmt=x=>x)=>`<tr><th scope="row">${label}</th>${RANKS.map((k,i)=>`<td class="${i==6?'top':''}">${fmt(k[key])}</td>`).join('')}</tr>`;
   const feats=FEATURES.map(([l,from])=>`<tr><th scope="row">${l}</th>${RANKS.map((k,i)=>`<td class="${i>=from?'y':'n'} ${i==6?'top':''}"><span aria-hidden="true">${i>=from?'✓':'✕'}</span><span class="skip">${i>=from?'Yes':'No'}</span></td>`).join('')}</tr>`).join('');
   t.insertAdjacentHTML('beforeend',head+'<tbody>'+
