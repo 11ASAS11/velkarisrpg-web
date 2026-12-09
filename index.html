@@ -90,6 +90,24 @@ section{padding-block:clamp(3.5rem,7vw,6rem)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tag img{height:30px;width:auto;max-width:100%;image-rendering:pixelated;display:block;margin:auto}
 
+/* VELKARIS+ monthly pass */
+.plus{background:linear-gradient(180deg,oklch(0.24 0.09 60 / .55),transparent 70%),var(--bg);border-block:2px solid oklch(0.78 0.17 70 / .6)}
+.plus-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.plus-card{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
+.plus-card img{width:100%;max-width:440px;height:auto;image-rendering:pixelated}
+.plus-price{font:700 clamp(2.6rem,6vw,3.8rem) var(--head);color:var(--gold);line-height:1}
+.plus-price small{font:500 1rem var(--body);color:var(--mute);margin-left:.5rem}
+.plus-note{color:var(--mute);max-width:42ch}
+.plus-pick{background:var(--gold);box-shadow:0 4px 0 oklch(0.55 0.15 50);color:oklch(0.2 0.05 60)}
+.plus-pick[aria-pressed=true]{background:var(--text);box-shadow:0 4px 0 var(--mute)}
+.gold{color:var(--gold)}
+.perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;padding:0}
+.perks strong{display:block;font:700 1.1rem var(--head);color:var(--text);margin-bottom:.25rem}
+.perks li{color:var(--mute);padding-top:.8rem;border-top:2px solid oklch(0.78 0.17 70 / .45)}
+.perks code{color:var(--gold);font-size:.95em}
+@media(max-width:860px){.plus-in{grid-template-columns:1fr}}
+@media(max-width:520px){.perks{grid-template-columns:1fr}}
+
 /* ranks table */
 .tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--bg2)}
 table{border-collapse:collapse;width:100%;min-width:1040px}
@@ -156,7 +174,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   <div class="wrap bar">
     <a class="logo" href="#top">Velkaris<b>RPG</b></a>
     <nav aria-label="Store">
-      <a href="#ranks">Ranks</a><a href="#auras">Auras</a><a href="#boosters">Boosters</a>
+      <a href="#ranks">Ranks</a><a href="#plus">VELKARIS+</a><a href="#auras">Auras</a><a href="#boosters">Boosters</a>
     </nav>
     <button class="ip" id="ip" type="button" aria-label="Copy server address"><span id="ipText">play.velkarisrpg.net</span><span aria-hidden="true">copy</span></button>
   </div>
@@ -186,6 +204,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
       <select id="have"><option value="-1">None</option></select></div>
     <div class="tablewrap">
       <table id="rt"><caption class="skip">Rank comparison</caption></table>
+    </div>
+  </div>
+</section>
+
+<section id="plus" class="plus">
+  <div class="wrap plus-in">
+    <div class="plus-card">
+      <img src="img/rank-plus.webp" alt="VELKARIS+" width="656" height="176" loading="lazy">
+      <p class="plus-price"><span id="plusPrice"></span><small>/ month</small></p>
+      <p class="plus-note">Works with any rank, even with no rank. Cancel when you like: the perks stay until the month you paid for ends.</p>
+      <button class="btn plus-pick" id="plusPick" type="button" aria-pressed="false">Add VELKARIS+</button>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:1.6rem">
+        <h2>VELKARIS+</h2>
+        <p>A monthly pass that sits on top of your rank. A gold <b class="gold">+</b> next to your name, more of everything you farm, and a reward waiting every day.</p>
+      </div>
+      <ul class="perks">
+        <li><strong>Gold + on your tag</strong>Shown after your rank in chat, tab and menus.</li>
+        <li><strong>Coins and XP x1.15</strong>Multiplies on top of your rank, auras and boosters.</li>
+        <li><strong>Personal booster, daily</strong><code>/plus boost</code>: your coins and XP x1.5 for 30 minutes.</li>
+        <li><strong>Daily reward</strong><code>/plus daily</code>: 5 Valor Tokens and 2.5M coins.</li>
+        <li><strong>+25% sack, +10 market slots</strong>Bigger sack, more bazaar and auction listings.</li>
+        <li><strong>No chat delay, hub flight</strong><code>/fly</code> in the hub without needing MVP+.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -282,7 +325,8 @@ const BOOST = [{d:1,p:7.99},{d:3,p:19.99,tag:'17% off'},{d:7,p:39.99,tag:'29% of
 
 const $=s=>document.querySelector(s);
 const money=n=>CONFIG.currency+n.toFixed(2);
-const cart={rank:null,auras:new Set(),boost:null};
+const PLUS_PRICE=10;
+const cart={rank:null,auras:new Set(),boost:null,plus:false};
 
 /* strata art */
 (function(){
@@ -350,15 +394,16 @@ function lines(){
   const all=cart.auras.has('all');
   AURAS.forEach(a=>{if(cart.auras.has(a.id)&&!(all&&a.id!=='all'))L.push({id:'aura:'+a.id,n:a.n,p:a.p})});
   if(cart.boost!=null){const b=BOOST[cart.boost];L.push({id:'booster:'+b.d+'d',n:b.d+'-day booster',p:b.p})}
+  if(cart.plus)L.push({id:'sub:plus',n:'VELKARIS+ (monthly)',p:PLUS_PRICE,month:true});
   return L;
 }
 function update(){
   const L=lines(),o=$('#order');
   o.classList.toggle('on',L.length>0);
-  $('#sum').innerHTML=L.map(x=>`<b>${x.n}</b> ${money(x.p)}`).join(' &nbsp;+&nbsp; ');
+  $('#sum').innerHTML=L.map(x=>`<b>${x.n}</b> ${money(x.p)}${x.month?' /month':''}`).join(' &nbsp;+&nbsp; ');
   $('#total').textContent=money(L.reduce((s,x)=>s+x.p,0));
 }
-$('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.boost=null;
+$('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.boost=null;cart.plus=false;
   document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));update()};
 $('#go').onclick=()=>{
   const u=$('#user').value.trim(),m=$('#msg');
@@ -367,6 +412,8 @@ $('#go').onclick=()=>{
   const q=new URLSearchParams({items:lines().map(x=>x.id).join(','),user:u});
   location.href=CONFIG.checkoutUrl+'?'+q;
 };
+$('#plusPrice').textContent=money(PLUS_PRICE);
+$('#plusPick').onclick=e=>{cart.plus=!cart.plus;e.currentTarget.setAttribute('aria-pressed',cart.plus);e.currentTarget.textContent=cart.plus?'Added':'Add VELKARIS+';update()};
 $('#ipText').textContent=CONFIG.ip;
 $('#ip').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.ip);const s=$('#ipText'),o=s.textContent;s.textContent='Copied';setTimeout(()=>s.textContent=o,1400)}catch(e){}};
 </script>
