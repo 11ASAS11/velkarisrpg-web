@@ -101,6 +101,12 @@ section{padding-block:clamp(3.5rem,7vw,6rem)}
 .plus-pick{background:var(--gold);box-shadow:0 4px 0 oklch(0.55 0.15 50);color:oklch(0.2 0.05 60)}
 .plus-pick[aria-pressed=true]{background:var(--text);box-shadow:0 4px 0 var(--mute)}
 .gold{color:var(--gold)}
+.plus-strip{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin:0 0 2.5rem;padding:.9rem 1.2rem;border:2px solid oklch(0.78 0.17 70 / .7);background:oklch(0.26 0.08 60 / .5);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
+.plus-strip:hover{border-color:var(--gold);transform:translateY(-2px)}
+.plus-strip img{height:44px;width:auto;image-rendering:pixelated}
+.plus-strip span{flex:1;min-width:220px;color:var(--mute)}
+.plus-strip b{color:var(--text)}
+.plus-strip strong{font:700 1.3rem var(--head);color:var(--gold)}
 .perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;padding:0}
 .perks strong{display:block;font:700 1.1rem var(--head);color:var(--text);margin-bottom:.25rem}
 .perks li{color:var(--mute);padding-top:.8rem;border-top:2px solid oklch(0.78 0.17 70 / .45)}
@@ -187,7 +193,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
       <p class="eyebrow">Minecraft RPG server</p>
       <h1>Dig deeper.<br><em>Hit harder.</em></h1>
       <p class="lede">Mine ore, grow crops, fish the lake and take a party into the dungeons. Every purchase keeps the server running and speeds up your climb. Nothing here locks content, it only makes the grind kinder.</p>
-      <div class="cta"><a class="btn" href="#ranks">Browse ranks</a><a class="btn alt" href="#boosters">Server boosters</a></div>
+      <div class="cta"><a class="btn" href="#ranks">Browse ranks</a><a class="btn plus-pick" href="#plus">VELKARIS+ · €10/month</a><a class="btn alt" href="#boosters">Server boosters</a></div>
     </div>
     <div class="strata" id="strata" aria-hidden="true"></div>
   </div>
@@ -199,6 +205,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
       <h2>Ranks</h2>
       <p>One payment, yours for good. Each rank includes everything in the ones below it. Bought a rank before? Pick it below and you only pay the difference.</p>
     </div>
+    <a class="plus-strip" href="#plus"><img src="img/rank-plus.webp" alt="VELKARIS+" width="164" height="44"><span><b>New: monthly pass.</b> Gold + on your name, x1.15 coins and XP, daily rewards. Works with any rank.</span><strong>€10 / month</strong></a>
     <div class="ladder" id="ladder"></div>
     <div class="cur"><label for="have">Rank I already own</label>
       <select id="have"><option value="-1">None</option></select></div>
@@ -208,7 +215,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   </div>
 </section>
 
-<section id="plus" class="plus">
+<section id="plus" class="plus" style="scroll-margin-top:70px">
   <div class="wrap plus-in">
     <div class="plus-card">
       <img src="img/rank-plus.webp" alt="VELKARIS+" width="656" height="176" loading="lazy">
