@@ -153,6 +153,10 @@ select:focus,input:focus{border-color:var(--gold);outline:none}
 .opt[aria-pressed=true]{border-color:var(--ember)}
 .opt span:first-child{font:700 1.2rem var(--head)}
 .save{color:var(--ok);font-size:.85rem;margin-left:.6rem}
+.give{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.give .opt{padding:.7rem 1rem;font:700 1.05rem var(--head)}
+.give input[type=number]{width:9rem;font:700 1.15rem var(--head);background:var(--bg);color:var(--text);border:2px solid var(--line);padding:.65rem .8rem}
+.give input[type=number]:focus{border-color:var(--ember);outline:none}
 .facts{display:grid;gap:1.1rem;list-style:none;padding:0}
 .facts li{padding-left:1.3rem;position:relative;color:var(--mute)}
 .facts li::before{content:"";position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;background:var(--ember)}
@@ -172,6 +176,9 @@ select:focus,input:focus{border-color:var(--gold);outline:none}
 footer{border-top:1px solid var(--line);padding-block:2.5rem;color:var(--mute);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.strata i{opacity:1;transform:none}html{scroll-behavior:auto}}
+/* Numbers: the pixel face made 2 and 3 look like 8 at small sizes. Prices, multipliers and totals use the clean body face with even lining figures. */
+.rk .m,.plus-price,.plus-strip strong,.price,.aura .big,#total,#sum b,.opt span,.orb{font-family:var(--body);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";letter-spacing:0}
+.price,#total,.rk .m,.aura .big{font-weight:700}
 </style>
 </head>
 <body>
@@ -180,7 +187,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   <div class="wrap bar">
     <a class="logo" href="#top">Velkaris<b>RPG</b></a>
     <nav aria-label="Store">
-      <a href="#ranks">Ranks</a><a href="#plus">VELKARIS+</a><a href="#auras">Auras</a><a href="#boosters">Boosters</a>
+      <a href="#ranks">Ranks</a><a href="#plus">VELKARIS+</a><a href="#auras">Auras</a><a href="#boosters">Boosters</a><a href="#pass">Season Pass</a><a href="#donate">Donate</a>
     </nav>
     <button class="ip" id="ip" type="button" aria-label="Copy server address"><span id="ipText">play.velkarisrpg.net</span><span aria-hidden="true">copy</span></button>
   </div>
@@ -269,6 +276,54 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
     </ul>
   </div>
 </section>
+
+<section id="pass">
+  <div class="wrap boost">
+    <div>
+      <div class="sec-head" style="margin-bottom:1.5rem">
+        <h2>Season Pass</h2>
+        <p>A new season every 4 weeks. Play, finish quests and beat the weekly boss to climb 100 levels. Everyone gets the free track; the premium track adds bigger rewards.</p>
+      </div>
+      <div class="opts" role="group" aria-label="Season Pass">
+        <button class="opt" type="button" id="passPick" aria-pressed="false"><span>Premium track, this season</span><span id="passPrice"></span></button>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><strong>Free for everyone</strong>2 Valor Tokens every level, a bonus every 10 levels and two titles.</li>
+      <li><strong>Premium track</strong>4 Valor Tokens and 5,000,000 coins every level, plus 40 extra tokens every 10 levels.</li>
+      <li><strong>Exclusive cosmetics</strong>Two particle auras (Stormcall, Soulflame), two pets (Glacier Wolf, Season Phoenix) and a season champion title. No stats are sold: only rewards.</li>
+      <li><strong>One season at a time</strong>The premium track covers the current season. Progress resets when a new one starts.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="donate">
+  <div class="wrap boost">
+    <div>
+      <div class="sec-head" style="margin-bottom:1.5rem">
+        <h2>Donate</h2>
+        <p>Want to help the server grow without buying anything? Give any amount you like, from 1 to 500. Every cent goes to hosting and new content.</p>
+      </div>
+      <div class="give" role="group" aria-label="Donation amount">
+        <button class="opt" type="button" data-d="2" aria-pressed="false">2</button>
+        <button class="opt" type="button" data-d="5" aria-pressed="false">5</button>
+        <button class="opt" type="button" data-d="10" aria-pressed="false">10</button>
+        <button class="opt" type="button" data-d="25" aria-pressed="false">25</button>
+        <label for="donAmt" class="sr">Your amount</label>
+        <input id="donAmt" type="number" min="1" max="500" step="0.01" inputmode="decimal" placeholder="Other amount">
+        <button class="pick" type="button" id="donAdd" style="width:auto;padding:.7rem 1.2rem">Add donation</button>
+      </div>
+      <p id="donMsg" role="status" style="margin-top:.8rem;color:var(--mute)"></p>
+    </div>
+    <ul class="facts">
+      <li><strong>Any amount</strong>Pick a preset or type your own, with cents if you want.</li>
+      <li><strong>Nothing to claim</strong>A donation gives no items or advantages. The server shouts a thank you in chat.</li>
+      <li><strong>Same checkout</strong>Add it to your cart with anything else, enter your username and pay once.</li>
+    </ul>
+  </div>
+</section>
+</section>
+</section>
 </main>
 
 <div id="order" aria-live="polite">
@@ -300,13 +355,13 @@ const CONFIG = {
 };
 
 const RANKS = [
-  {id:'vip',     name:'VIP',     price:4.99,  c:'#2ee87a', mult:'x1.10', sack:'+10%',  crates:3,  list:10, vault:2},
-  {id:'vipp',    name:'VIP+',    price:9.99,  c:'#c6ff1f', mult:'x1.25', sack:'+20%',  crates:5,  list:15, vault:3},
-  {id:'mvp',     name:'MVP',     price:19.99, c:'#18e8ff', mult:'x1.40', sack:'+35%',  crates:7,  list:20, vault:4},
-  {id:'mvpp',    name:'MVP+',    price:29.99, c:'#4f8bff', mult:'x1.60', sack:'+50%',  crates:10, list:30, vault:5},
-  {id:'mvppp',   name:'MVP++',   price:44.99, c:'#ff7b1a', mult:'x1.80', sack:'+75%',  crates:15, list:45, vault:6},
-  {id:'mvpppp',  name:'MVP+++',  price:64.99, c:'#ffcc1a', mult:'x2.00', sack:'+100%', crates:25, list:50, vault:7},
-  {id:'custom',  name:'CUSTOM',  price:79.99, c:'#e040ff', mult:'x2.50', sack:'+125%', crates:35, list:75, vault:9}
+  {id:'vip',     name:'VIP',     price:4.99,  c:'#2ee87a', mult:'x1.10', sack:'+10%',  crates:3,  list:10, vault:3},
+  {id:'vipp',    name:'VIP+',    price:9.99,  c:'#c6ff1f', mult:'x1.25', sack:'+20%',  crates:5,  list:15, vault:5},
+  {id:'mvp',     name:'MVP',     price:19.99, c:'#18e8ff', mult:'x1.40', sack:'+35%',  crates:7,  list:20, vault:7},
+  {id:'mvpp',    name:'MVP+',    price:29.99, c:'#4f8bff', mult:'x1.60', sack:'+50%',  crates:10, list:30, vault:10},
+  {id:'mvppp',   name:'MVP++',   price:44.99, c:'#ff7b1a', mult:'x1.80', sack:'+75%',  crates:15, list:45, vault:15},
+  {id:'mvpppp',  name:'MVP+++',  price:64.99, c:'#ffcc1a', mult:'x2.00', sack:'+100%', crates:25, list:50, vault:20},
+  {id:'custom',  name:'CUSTOM',  price:79.99, c:'#e040ff', mult:'x2.50', sack:'+125%', crates:35, list:75, vault:25}
 ];
 /* feature rows: label, and the rank index that unlocks it */
 const FEATURES = [
@@ -334,7 +389,8 @@ const BOOST = [{d:1,p:7.99},{d:3,p:19.99,tag:'17% off'},{d:7,p:39.99,tag:'29% of
 const $=s=>document.querySelector(s);
 const money=n=>CONFIG.currency+n.toFixed(2);
 const PLUS_PRICE=10;
-const cart={rank:null,auras:new Set(),boost:null,plus:false};
+const PASS_PRICE=9.99;
+const cart={rank:null,auras:new Set(),boost:null,plus:false,pass:false,donate:0};
 
 /* strata art */
 (function(){
@@ -393,7 +449,20 @@ $('#aurasGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');i
 $('#boostOpts').innerHTML=BOOST.map((b,i)=>`<button class="opt" type="button" data-b="${i}" aria-pressed="false"><span>${b.d} ${b.d>1?'days':'day'}${b.tag?`<span class="save">${b.tag}</span>`:''}</span><span>${money(b.p)}</span></button>`).join('');
 $('#boostOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
   const i=+b.dataset.b;cart.boost=cart.boost===i?null:i;
-  document.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===cart.boost));update()});
+  document.querySelectorAll('#boostOpts .opt').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.b===cart.boost));update()});
+$('#passPrice').textContent=money(PASS_PRICE);
+$('#passPick').onclick=e=>{cart.pass=!cart.pass;e.currentTarget.setAttribute('aria-pressed',cart.pass);update()};
+
+/* donation */
+(()=>{
+  const inp=$('#donAmt'),msg=$('#donMsg'),presets=document.querySelectorAll('.give .opt');
+  const set=v=>{cart.donate=v;presets.forEach(b=>b.setAttribute('aria-pressed',v>0&&+b.dataset.d===v));update()};
+  presets.forEach(b=>b.onclick=()=>{inp.value='';msg.textContent='';set(cart.donate===+b.dataset.d?0:+b.dataset.d)});
+  $('#donAdd').onclick=()=>{
+    const v=Math.round(parseFloat(inp.value)*100)/100;
+    if(!(v>=1&&v<=500)){msg.textContent='Enter an amount from 1 to 500.';inp.focus();return}
+    msg.textContent='Donation of '+money(v)+' added. Thank you!';set(v)};
+})();
 
 /* order bar */
 function lines(){
@@ -402,6 +471,8 @@ function lines(){
   const all=cart.auras.has('all');
   AURAS.forEach(a=>{if(cart.auras.has(a.id)&&!(all&&a.id!=='all'))L.push({id:'aura:'+a.id,n:a.n,p:a.p})});
   if(cart.boost!=null){const b=BOOST[cart.boost];L.push({id:'booster:'+b.d+'d',n:b.d+'-day booster',p:b.p})}
+  if(cart.pass)L.push({id:'pass:season',n:'Season Pass (premium)',p:PASS_PRICE});
+  if(cart.donate)L.push({id:'donate:'+Math.round(cart.donate*100),n:'Donation',p:cart.donate});
   if(cart.plus)L.push({id:'sub:plus',n:'VELKARIS+ (monthly)',p:PLUS_PRICE,month:true});
   return L;
 }
@@ -411,7 +482,7 @@ function update(){
   $('#sum').innerHTML=L.map(x=>`<b>${x.n}</b> ${money(x.p)}${x.month?' /month':''}`).join(' &nbsp;+&nbsp; ');
   $('#total').textContent=money(L.reduce((s,x)=>s+x.p,0));
 }
-$('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.boost=null;cart.plus=false;
+$('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.boost=null;cart.plus=false;cart.pass=false;cart.donate=0;$('#donAmt').value='';$('#donMsg').textContent='';
   document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));update()};
 $('#go').onclick=async()=>{
   const u=$('#user').value.trim(),m=$('#msg');
