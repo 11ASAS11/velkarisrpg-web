@@ -130,7 +130,7 @@ tfoot td{border-bottom:0;padding-block:1.2rem}
 .pick{width:100%;font:700 .95rem var(--head);padding:.7rem .5rem;background:transparent;color:var(--text);border:2px solid var(--line);cursor:pointer;transition:all .2s var(--ease)}
 .pick:hover{border-color:var(--ember);color:var(--ember)}
 .pick[aria-pressed=true]{background:var(--ember);color:oklch(0.17 0.04 150);border-color:var(--ember)}
-.cur{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem;color:var(--mute);font-size:.95rem}
+.cur{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1rem;color:var(--mute);font-size:.95rem}
 select,input[type=text]{font:500 1rem var(--body);background:var(--bg);color:var(--text);border:2px solid var(--line);padding:.6rem .8rem}
 select:focus,input:focus{border-color:var(--gold);outline:none}
 
@@ -166,7 +166,7 @@ select:focus,input:focus{border-color:var(--gold);outline:none}
 #sum{flex:1;min-width:220px}
 #sum b{font-family:var(--head)}
 #total{font:700 1.5rem var(--head);color:var(--gold)}
-#user{width:220px}
+#user,#who{width:220px}
 #msg{color:var(--no);font-size:.85rem;width:100%;display:none}
 
 footer{border-top:1px solid var(--line);padding-block:2.5rem;color:var(--mute);font-size:.9rem}
@@ -203,12 +203,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   <div class="wrap">
     <div class="sec-head">
       <h2>Ranks</h2>
-      <p>One payment, yours for good. Each rank includes everything in the ones below it. Bought a rank before? Pick it below and you only pay the difference.</p>
+      <p>One payment, yours for good. Each rank includes everything in the ones below it. Already have a rank? Type your name below: we find it and you only pay the difference.</p>
     </div>
     <a class="plus-strip" href="#plus"><img src="img/rank-plus.webp" alt="VELKARIS+" width="164" height="44"><span><b>New: monthly pass.</b> Gold + on your name, x1.15 coins and XP, daily rewards. Works with any rank.</span><strong>€10 / month</strong></a>
     <div class="ladder" id="ladder"></div>
-    <div class="cur"><label for="have">Rank I already own</label>
-      <select id="have"><option value="-1">None</option></select></div>
+    <div class="cur"><label for="who">Your Minecraft name</label>
+      <input id="who" type="text" placeholder="Steve" maxlength="16" autocomplete="off" spellcheck="false">
+      <span id="whoMsg" aria-live="polite">Type it to see your upgrade price.</span>
+      <select id="have" hidden aria-hidden="true"><option value="-1">None</option></select></div>
     <div class="tablewrap">
       <table id="rt"><caption class="skip">Rank comparison</caption></table>
     </div>
@@ -293,9 +295,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
 const CONFIG = {
   ip: 'play.velkarisrpg.net',
   currency: '€',
-  // Your payment provider's checkout page (Tebex, PayNow, Stripe Payment Links, ...).
-  // The selected items and username are appended as ?items=...&user=...
-  checkoutUrl: 'https://example.com/checkout'
+  // Store backend (store-worker on Cloudflare). It builds the Stripe checkout and sets the prices.
+  storeApi: 'https://velkaris-store.velkaris.workers.dev'
 };
 
 const RANKS = [
@@ -412,14 +413,44 @@ function update(){
 }
 $('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.boost=null;cart.plus=false;
   document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));update()};
-$('#go').onclick=()=>{
+$('#go').onclick=async()=>{
   const u=$('#user').value.trim(),m=$('#msg');
   if(!/^[A-Za-z0-9_]{3,16}$/.test(u)){m.textContent='Enter your Minecraft username (3 to 16 letters, numbers or underscore).';m.style.display='block';$('#user').focus();return}
   m.style.display='none';
-  const q=new URLSearchParams({items:lines().map(x=>x.id).join(','),user:u});
-  location.href=CONFIG.checkoutUrl+'?'+q;
+  const b=$('#go');b.disabled=true;b.textContent='Opening payment...';
+  try{
+    const r=await fetch(CONFIG.storeApi+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({items:lines().map(x=>x.id),user:u})});
+    const j=await r.json();
+    if(!r.ok||!j.url)throw new Error(j.error||'Payment could not start.');
+    location.href=j.url;
+  }catch(err){m.textContent=err.message||'Payment could not start. Try again.';m.style.display='block';b.disabled=false;b.textContent='Checkout'}
 };
+// The rank a player owns comes from the server (the store only charges the difference), so look it up by name.
+(()=>{
+  const who=$('#who'),usr=$('#user'),msg=$('#whoMsg'),have=$('#have');let tm,last='';
+  const look=async n=>{
+    if(n===last)return;last=n;
+    if(!/^[A-Za-z0-9_]{3,16}$/.test(n)){have.value=-1;have.dispatchEvent(new Event('change'));msg.textContent='Type it to see your upgrade price.';return}
+    msg.textContent='Checking...';
+    try{
+      const j=await (await fetch(CONFIG.storeApi+'/rank?user='+encodeURIComponent(n))).json();
+      if(n!==last)return;
+      const i=RANKS.findIndex(r=>r.id===j.rank);
+      have.value=i;have.dispatchEvent(new Event('change'));
+      msg.textContent=i<0?'No rank yet: full prices.':'You own '+RANKS[i].name+'. Upgrades cost the difference.';
+    }catch(e){msg.textContent='Could not check right now: full prices shown.'}
+  };
+  const sync=(from,to)=>from.addEventListener('input',()=>{to.value=from.value;clearTimeout(tm);tm=setTimeout(()=>look(from.value.trim()),450)});
+  sync(who,usr);sync(usr,who);
+})();
 $('#plusPrice').textContent=money(PLUS_PRICE);
+// back from Stripe: say what happens next
+(()=>{const q=new URLSearchParams(location.search);if(!q.has('paid')&&!q.has('cancel'))return;
+  const n=document.createElement('p');n.setAttribute('role','status');
+  n.style.cssText='position:fixed;left:50%;top:1rem;transform:translateX(-50%);z-index:50;max-width:min(92vw,560px);padding:1rem 1.4rem;font-weight:600;border:2px solid var(--gold);background:var(--bg2);color:var(--text)';
+  n.textContent=q.has('paid')?'Payment received, thank you! Your purchase arrives in game within a minute (join the server once if you never have).':'Payment cancelled. Nothing was charged.';
+  document.body.append(n);setTimeout(()=>n.remove(),12000);history.replaceState(null,'',location.pathname)})();
 $('#plusPick').onclick=e=>{cart.plus=!cart.plus;e.currentTarget.setAttribute('aria-pressed',cart.plus);e.currentTarget.textContent=cart.plus?'Added':'Add VELKARIS+';update()};
 $('#ipText').textContent=CONFIG.ip;
 $('#ip').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.ip);const s=$('#ipText'),o=s.textContent;s.textContent='Copied';setTimeout(()=>s.textContent=o,1400)}catch(e){}};
