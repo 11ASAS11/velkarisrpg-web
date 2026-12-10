@@ -257,13 +257,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
     <div>
       <div class="sec-head" style="margin-bottom:1.5rem">
         <h2>Global Booster</h2>
-        <p>Double drops for the whole server while it runs. Your name goes on the boss bar.</p>
+        <p>Double coins and fortune for the whole server while it runs. Your name goes on the boss bar.</p>
       </div>
       <div class="opts" id="boostOpts" role="group" aria-label="Booster length"></div>
     </div>
     <ul class="facts">
       <li><strong>Everyone online benefits</strong>Not just you. Friends mining next to you get the same boost.</li>
-      <li><strong>+100% drop chances</strong>Dungeon mobs, fishing, sea creatures, mining and farming finds.</li>
+      <li><strong>x2 coins and fortune</strong>Every coin you earn and every ore you mine, for everyone online.</li>
       <li><strong>Your name in lights</strong>A boss bar and an announcement credit whoever started it.</li>
       <li><strong>Time stacks</strong>Buy while a booster is active and the time is added on top.</li>
     </ul>
@@ -323,7 +323,7 @@ const FEATURES = [
 ];
 const AURAS = [
   {id:'blade',  n:'Blade Aura',  big:'+50%', sub:'damage',     d:'Against every mob. Swords, bows and wands.', p:14.99, c:'oklch(0.68 0.2 25)',  g:'D'},
-  {id:'coin',   n:'Coin Aura',   big:'+50%', sub:'coins',      d:'From mob kills, fishing and lootboxes.',     p:9.99,  c:'oklch(0.82 0.15 92)', g:'C'},
+  {id:'coin',   n:'Coin Aura',   big:'+50%', sub:'coins',      d:'Every coin you earn, from anything.',     p:9.99,  c:'oklch(0.82 0.15 92)', g:'C'},
   {id:'gem',    n:'Gem Aura',    big:'+1',   sub:'gem per kill',d:'Stacks with gem armour.',                    p:9.99,  c:'oklch(0.76 0.16 155)',g:'G'},
   {id:'soul',   n:'Soul Aura',   big:'+1',   sub:'soul per kill',d:'More souls from every normal mob.',          p:9.99,  c:'oklch(0.78 0.1 215)', g:'S'},
   {id:'xp',     n:'Experience Aura',big:'+50%',sub:'XP',       d:'Player level and every skill.',              p:9.99,  c:'oklch(0.85 0.16 125)',g:'X'},
@@ -431,7 +431,7 @@ $('#go').onclick=async()=>{
   const who=$('#who'),usr=$('#user'),msg=$('#whoMsg'),have=$('#have');let tm,last='';
   const look=async n=>{
     if(n===last)return;last=n;
-    if(!/^[A-Za-z0-9_]{3,16}$/.test(n)){have.value=-1;have.dispatchEvent(new Event('change'));msg.textContent='Type it to see your upgrade price.';return}
+    if(!/^[A-Za-z0-9_]{3,16}$/.test(n)){have.value=-1;have.dispatchEvent(new Event('change'));ownAuras([]);msg.textContent='Type it to see your upgrade price.';return}
     msg.textContent='Checking...';
     try{
       const j=await (await fetch(CONFIG.storeApi+'/rank?user='+encodeURIComponent(n))).json();
@@ -439,8 +439,14 @@ $('#go').onclick=async()=>{
       const i=RANKS.findIndex(r=>r.id===j.rank);
       have.value=i;have.dispatchEvent(new Event('change'));
       msg.textContent=i<0?'No rank yet: full prices.':'You own '+RANKS[i].name+'. Upgrades cost the difference.';
+      ownAuras(j.auras||[]);
     }catch(e){msg.textContent='Could not check right now: full prices shown.'}
   };
+  // auras you already have cannot be bought again
+  const ownAuras=list=>{const all=list.includes('all');
+    document.querySelectorAll('#aurasGrid .pick').forEach(b=>{const o=all||list.includes(b.dataset.a);
+      b.disabled=o;b.style.opacity=o?.35:1;b.textContent=o?'Owned':'Select';
+      if(o&&cart.auras.delete(b.dataset.a))b.setAttribute('aria-pressed','false')});update()};
   const sync=(from,to)=>from.addEventListener('input',()=>{to.value=from.value;clearTimeout(tm);tm=setTimeout(()=>look(from.value.trim()),450)});
   sync(who,usr);sync(usr,who);
 })();
