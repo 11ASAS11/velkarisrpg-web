@@ -243,7 +243,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
         <li><strong>Personal booster, daily</strong><code>/plus boost</code>: your coins and XP x1.5 for 30 minutes.</li>
         <li><strong>Daily reward</strong><code>/plus daily</code>: 5 Valor Tokens and 2.5M coins.</li>
         <li><strong>+25% sack, +10 market slots</strong>Bigger sack, more bazaar and auction listings.</li>
-        <li><strong>No chat delay, hub flight</strong><code>/fly</code> in the hub without needing MVP+.</li>
+        <li><strong>No chat delay, hub flight</strong><code>/fly</code> in the hub without needing ELITE+.</li>
       </ul>
     </div>
   </div>
@@ -357,11 +357,11 @@ const CONFIG = {
 const RANKS = [
   {id:'vip',     name:'VIP',     price:4.99,  c:'#2ee87a', mult:'x1.10', sack:'+10%',  crates:3,  list:10, vault:3},
   {id:'vipp',    name:'VIP+',    price:9.99,  c:'#c6ff1f', mult:'x1.25', sack:'+20%',  crates:5,  list:15, vault:5},
-  {id:'mvp',     name:'MVP',     price:19.99, c:'#18e8ff', mult:'x1.40', sack:'+35%',  crates:7,  list:20, vault:7},
-  {id:'mvpp',    name:'MVP+',    price:29.99, c:'#4f8bff', mult:'x1.60', sack:'+50%',  crates:10, list:30, vault:10},
-  {id:'mvppp',   name:'MVP++',   price:44.99, c:'#ff7b1a', mult:'x1.80', sack:'+75%',  crates:15, list:45, vault:15},
-  {id:'mvpppp',  name:'MVP+++',  price:64.99, c:'#ffcc1a', mult:'x2.00', sack:'+100%', crates:25, list:50, vault:20},
-  {id:'custom',  name:'CUSTOM',  price:79.99, c:'#e040ff', mult:'x2.50', sack:'+125%', crates:35, list:75, vault:25}
+  {id:'mvp',     name:'ELITE',   price:19.99, c:'#18e8ff', mult:'x1.40', sack:'+35%',  crates:7,  list:20, vault:7},
+  {id:'mvpp',    name:'ELITE+',  price:29.99, c:'#4f8bff', mult:'x1.60', sack:'+50%',  crates:10, list:30, vault:10},
+  {id:'mvppp',   name:'ELITE++', price:44.99, c:'#ff7b1a', mult:'x1.80', sack:'+75%',  crates:15, list:45, vault:15},
+  {id:'mvpppp',  name:'ELITE+++',price:64.99, c:'#ffcc1a', mult:'x2.00', sack:'+100%', crates:25, list:50, vault:20},
+  {id:'custom',  name:'VELKARIS CUSTOM', price:79.99, c:'#e040ff', mult:'x2.50', sack:'+125%', crates:35, list:75, vault:25}
 ];
 /* feature rows: label, and the rank index that unlocks it */
 const FEATURES = [
@@ -372,7 +372,7 @@ const FEATURES = [
   ['/autosack: auto-sell when your sack is full',2],
   ['/broadcast to everyone',2],
   ['/fly in the hub',3],
-  ['/rankbooster: free daily global booster (1h, CUSTOM 2h)',5],
+  ['/rankbooster: free daily global booster (1h, VELKARIS CUSTOM 2h)',5],
   ['Your own custom prefix',6],
   ['Your own join and leave messages',6]
 ];
