@@ -155,12 +155,8 @@ select:focus,input:focus{border-color:var(--gold);outline:none}
 .skin .shot{width:100%;height:auto;background:#1c1536;image-rendering:pixelated}
 .skin .fade{height:46px;background-size:300% 100%;animation:fade 7s ease-in-out infinite alternate}
 .skin .tag{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.custom{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;padding:1.6rem 1.5rem;border:1px solid var(--gold);background:color-mix(in oklch,var(--gold) 8%,var(--bg2));margin-top:1.4rem}
-.custom h3{font-size:1.3rem;margin-bottom:.4rem}
-.custom p{color:var(--mute);max-width:62ch;margin-bottom:.4rem}
-.custom .note{color:var(--text)}
-.custom .buy{display:flex;align-items:center;gap:1.2rem}
-.custom .price{font-weight:700;font-size:1.3rem;font-variant-numeric:lining-nums tabular-nums}
+.skin .brush{width:100%;aspect-ratio:300/420;background:#1c1536;display:block}
+.skin .note{color:var(--text);font-size:.85rem}
 .skin.top{background:color-mix(in oklch,var(--gold) 8%,var(--bg2))}
 .skin .price{font-family:var(--body);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
 @keyframes fade{from{background-position:0 0}to{background-position:100% 0}}
@@ -289,14 +285,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
       <p>Looks only, no stats. A custom helmet head, armor that fades through its own colors, and a new look for your weapon in hand. Wear them in game with /skins.</p>
     </div>
     <div class="skins" id="skinsGrid"></div>
-    <div class="custom" id="customSkin">
-      <div>
-        <h3>Custom Skin</h3>
-        <p>Your own skin, made by hand with you: your helmet, your colors, your fade, your weapon look. Tell the owner what you want and it is built for you. It is only for you and cannot be traded.</p>
-        <p class="note"><strong>Important:</strong> after you pay, talk to the owner (Discord ticket or in game) to tell them what you want.</p>
-      </div>
-      <div class="buy"><span class="price" id="customPrice"></span><button class="pick" type="button" id="customPick" aria-pressed="false">Add Custom Skin</button></div>
-    </div>
   </div>
 </section>
 
@@ -501,12 +489,11 @@ $('#aurasGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');i
 
 /* skins */
 $('#skinsGrid').innerHTML=SKINS.map(k=>{const g='linear-gradient(90deg,'+k.c.concat(k.c[0]).join(',')+')';
-  return `<div class="skin${k.top?' top':''}"><img class="shot" src="img/skins/${k.id}.png" alt="${k.n} skin worn by a player: custom helmet head and armor in its colors" width="300" height="420" loading="lazy"><div class="fade" style="background-image:${g}" aria-hidden="true"></div><span class="tag">${k.top?'Mythic skin':'Skin'}</span><h3>${k.n}</h3><p>${k.d}</p><div class="price">${money(k.p)}</div><button class="pick" type="button" data-k="${k.id}" aria-pressed="false">Select</button></div>`}).join('');
-$('#skinsGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;
+  return `<div class="skin${k.top?' top':''}"><img class="shot" src="img/skins/${k.id}.png" alt="${k.n} skin worn by a player: custom helmet head and armor in its colors" width="300" height="420" loading="lazy"><div class="fade" style="background-image:${g}" aria-hidden="true"></div><span class="tag">${k.top?'Mythic skin':'Skin'}</span><h3>${k.n}</h3><p>${k.d}</p><div class="price">${money(k.p)}</div><button class="pick" type="button" data-k="${k.id}" aria-pressed="false">Select</button></div>`}).join('')+`<div class="skin top"><svg class="brush" viewBox="0 0 300 420" role="img" aria-label="A paintbrush: your own custom skin"><defs><linearGradient id="bh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#4a2e14"/></linearGradient><linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset=".35" stop-color="#ffd23b"/><stop offset=".7" stop-color="#3bff7a"/><stop offset="1" stop-color="#3b8bff"/></linearGradient></defs><g transform="rotate(38 150 210)"><rect x="132" y="40" width="36" height="170" rx="16" fill="url(#bh)"/><rect x="128" y="206" width="44" height="46" rx="4" fill="#c9ced8"/><rect x="128" y="216" width="44" height="5" fill="#8d94a3"/><rect x="128" y="232" width="44" height="5" fill="#8d94a3"/><path d="M128 252h44c4 26-2 58-22 86-20-28-26-60-22-86z" fill="url(#bt)"/></g><circle cx="70" cy="360" r="9" fill="#ff3b3b"/><circle cx="100" cy="380" r="7" fill="#ffd23b"/><circle cx="235" cy="70" r="8" fill="#3b8bff"/><circle cx="210" cy="95" r="5" fill="#3bff7a"/></svg><div class="fade" style="background-image:linear-gradient(90deg,#ff3b3b,#ffd23b,#3bff7a,#3b8bff,#b04cff,#ff3b3b)" aria-hidden="true"></div><span class="tag">Custom · only for you</span><h3>Custom Skin</h3><p>Your own skin, made by hand with you: your helmet, your colors, your fade, your weapon look. Only for the player who buys it.</p><p class="note"><strong>Important:</strong> after you pay, talk to the owner (Discord ticket or in game) to tell them what you want.</p><div class="price">${money(CUSTOM_PRICE)}</div><button type="button" class="pick" id="customPick" aria-pressed="false">Create a custom skin</button></div>`;
+$('#skinsGrid').addEventListener('click',e=>{const b=e.target.closest('.pick[data-k]');if(!b)return;
   const id=b.dataset.k;cart.skins.has(id)?cart.skins.delete(id):cart.skins.add(id);
-  document.querySelectorAll('#skinsGrid .pick').forEach(x=>x.setAttribute('aria-pressed',cart.skins.has(x.dataset.k)));update()});
-$('#customPrice').textContent=money(CUSTOM_PRICE);
-$('#customPick').onclick=e=>{cart.custom=!cart.custom;e.currentTarget.setAttribute('aria-pressed',cart.custom);e.currentTarget.textContent=cart.custom?'Added':'Add Custom Skin';update()};
+  document.querySelectorAll('#skinsGrid .pick[data-k]').forEach(x=>x.setAttribute('aria-pressed',cart.skins.has(x.dataset.k)));update()});
+$('#customPick').onclick=e=>{cart.custom=!cart.custom;e.currentTarget.setAttribute('aria-pressed',cart.custom);e.currentTarget.textContent=cart.custom?'Added':'Create a custom skin';update()};
 /* boosters */
 $('#boostOpts').innerHTML=BOOST.map((b,i)=>`<button class="opt" type="button" data-b="${i}" aria-pressed="false"><span>${b.d} ${b.d>1?'days':'day'}${b.tag?`<span class="save">${b.tag}</span>`:''}</span><span>${money(b.p)}</span></button>`).join('');
 $('#boostOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
@@ -546,7 +533,7 @@ function update(){
   $('#sum').innerHTML=L.map(x=>`<b>${x.n}</b> ${money(x.p)}${x.month?' /month':''}`).join(' &nbsp;+&nbsp; ');
   $('#total').textContent=money(L.reduce((s,x)=>s+x.p,0));
 }
-$('#clear').onclick=()=>{cart.custom=false;$('#customPick').textContent='Add Custom Skin';cart.rank=null;cart.auras.clear();cart.skins.clear();cart.boost=null;cart.plus=false;cart.pass=false;cart.donate=0;$('#donAmt').value='';$('#donMsg').textContent='';
+$('#clear').onclick=()=>{cart.custom=false;$('#customPick').textContent='Create a custom skin';cart.rank=null;cart.auras.clear();cart.skins.clear();cart.boost=null;cart.plus=false;cart.pass=false;cart.donate=0;$('#donAmt').value='';$('#donMsg').textContent='';
   document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));update()};
 $('#go').onclick=async()=>{
   try{sessionStorage.vkc=cart.custom?'1':''}catch(e){}
@@ -583,7 +570,7 @@ $('#go').onclick=async()=>{
     document.querySelectorAll('#aurasGrid .pick').forEach(b=>{const o=all||list.includes(b.dataset.a);
       b.disabled=o;b.style.opacity=o?.35:1;b.textContent=o?'Owned':'Select';
       if(o&&cart.auras.delete(b.dataset.a))b.setAttribute('aria-pressed','false')});
-    document.querySelectorAll('#skinsGrid .pick').forEach(b=>{const o=list.includes('s_'+b.dataset.k);
+    document.querySelectorAll('#skinsGrid .pick[data-k]').forEach(b=>{const o=list.includes('s_'+b.dataset.k);
       b.disabled=o;b.style.opacity=o?.35:1;b.textContent=o?'Owned':'Select';
       if(o&&cart.skins.delete(b.dataset.k))b.setAttribute('aria-pressed','false')});update()};
   const sync=(from,to)=>from.addEventListener('input',()=>{to.value=from.value;clearTimeout(tm);tm=setTimeout(()=>look(from.value.trim()),450)});
