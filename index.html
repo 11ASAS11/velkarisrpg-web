@@ -161,13 +161,6 @@ select:focus,input:focus{border-color:var(--gold);outline:none}
 @media(max-width:1000px){.skins{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.skins{grid-template-columns:1fr}}
 
-/* skins */
-$('#skinsGrid').innerHTML=SKINS.map(k=>{const g='linear-gradient(90deg,'+k.c.concat(k.c[0]).join(',')+')';
-  return `<div class="skin${k.top?' top':''}"><div class="fade" style="background-image:${g}" aria-hidden="true"></div><span class="tag">${k.top?'Mythic skin':'Skin'}</span><h3>${k.n}</h3><p>${k.d}</p><div class="price">${money(k.p)}</div><button class="pick" type="button" data-k="${k.id}" aria-pressed="false">Select</button></div>`}).join('');
-$('#skinsGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;
-  const id=b.dataset.k;cart.skins.has(id)?cart.skins.delete(id):cart.skins.add(id);
-  document.querySelectorAll('#skinsGrid .pick').forEach(x=>x.setAttribute('aria-pressed',cart.skins.has(x.dataset.k)));update()});
-
 /* boosters */
 .boost{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
 .opts{display:grid;gap:.7rem}
@@ -488,6 +481,12 @@ $('#aurasGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');i
   const id=b.dataset.a;cart.auras.has(id)?cart.auras.delete(id):cart.auras.add(id);
   document.querySelectorAll('#aurasGrid .pick').forEach(x=>x.setAttribute('aria-pressed',cart.auras.has(x.dataset.a)));update()});
 
+/* skins */
+$('#skinsGrid').innerHTML=SKINS.map(k=>{const g='linear-gradient(90deg,'+k.c.concat(k.c[0]).join(',')+')';
+  return `<div class="skin${k.top?' top':''}"><div class="fade" style="background-image:${g}" aria-hidden="true"></div><span class="tag">${k.top?'Mythic skin':'Skin'}</span><h3>${k.n}</h3><p>${k.d}</p><div class="price">${money(k.p)}</div><button class="pick" type="button" data-k="${k.id}" aria-pressed="false">Select</button></div>`}).join('');
+$('#skinsGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;
+  const id=b.dataset.k;cart.skins.has(id)?cart.skins.delete(id):cart.skins.add(id);
+  document.querySelectorAll('#skinsGrid .pick').forEach(x=>x.setAttribute('aria-pressed',cart.skins.has(x.dataset.k)));update()});
 /* boosters */
 $('#boostOpts').innerHTML=BOOST.map((b,i)=>`<button class="opt" type="button" data-b="${i}" aria-pressed="false"><span>${b.d} ${b.d>1?'days':'day'}${b.tag?`<span class="save">${b.tag}</span>`:''}</span><span>${money(b.p)}</span></button>`).join('');
 $('#boostOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
