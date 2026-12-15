@@ -155,6 +155,12 @@ select:focus,input:focus{border-color:var(--gold);outline:none}
 .skin .shot{width:100%;height:auto;background:#1c1536;image-rendering:pixelated}
 .skin .fade{height:46px;background-size:300% 100%;animation:fade 7s ease-in-out infinite alternate}
 .skin .tag{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.custom{display:flex;justify-content:space-between;align-items:center;gap:2rem;flex-wrap:wrap;padding:1.6rem 1.5rem;border:1px solid var(--gold);background:color-mix(in oklch,var(--gold) 8%,var(--bg2));margin-top:1.4rem}
+.custom h3{font-size:1.3rem;margin-bottom:.4rem}
+.custom p{color:var(--mute);max-width:62ch;margin-bottom:.4rem}
+.custom .note{color:var(--text)}
+.custom .buy{display:flex;align-items:center;gap:1.2rem}
+.custom .price{font-weight:700;font-size:1.3rem;font-variant-numeric:lining-nums tabular-nums}
 .skin.top{background:color-mix(in oklch,var(--gold) 8%,var(--bg2))}
 .skin .price{font-family:var(--body);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
 @keyframes fade{from{background-position:0 0}to{background-position:100% 0}}
@@ -162,6 +168,8 @@ select:focus,input:focus{border-color:var(--gold);outline:none}
 @media(max-width:1000px){.skins{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.skins{grid-template-columns:1fr}}
 
+$('#customPrice').textContent=money(CUSTOM_PRICE);
+$('#customPick').onclick=e=>{cart.custom=!cart.custom;e.currentTarget.setAttribute('aria-pressed',cart.custom);e.currentTarget.textContent=cart.custom?'Added':'Add Custom Skin';update()};
 /* boosters */
 .boost{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
 .opts{display:grid;gap:.7rem}
@@ -283,6 +291,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
       <p>Looks only, no stats. A custom helmet head, armor that fades through its own colors, and a new look for your weapon in hand. Wear them in game with /skins.</p>
     </div>
     <div class="skins" id="skinsGrid"></div>
+    <div class="custom" id="customSkin">
+      <div>
+        <h3>Custom Skin</h3>
+        <p>Your own skin, made by hand with you: your helmet, your colors, your fade, your weapon look. Tell the owner what you want and it is built for you. It is only for you and cannot be traded.</p>
+        <p class="note"><strong>Important:</strong> after you pay, talk to the owner (Discord ticket or in game) to tell them what you want.</p>
+      </div>
+      <div class="buy"><span class="price" id="customPrice"></span><button class="pick" type="button" id="customPick" aria-pressed="false">Add Custom Skin</button></div>
+    </div>
   </div>
 </section>
 
@@ -429,7 +445,8 @@ const SKINS = [
   {id:'white_knight',n:'White Knight',p:8.99,d:'Full white plate and a paladin helm. End rod look.',c:['#E6E6EC','#FFFFFF']},
   {id:'prismatic',n:'Prismatic',p:14.99,d:'Every color, forever. Rainbow knight helm. The rarest skin of the store.',c:['#FF3B3B','#FFA13B','#FFEE3B','#3BFF6E','#3BD8FF','#6B5BFF','#E03BFF'],top:true}
 ];
-const cart={rank:null,auras:new Set(),skins:new Set(),boost:null,plus:false,pass:false,donate:0};
+const CUSTOM_PRICE=39.99;
+const cart={custom:false,rank:null,auras:new Set(),skins:new Set(),boost:null,plus:false,pass:false,donate:0};
 
 /* strata art */
 (function(){
@@ -516,6 +533,7 @@ function lines(){
   const all=cart.auras.has('all');
   AURAS.forEach(a=>{if(cart.auras.has(a.id)&&!(all&&a.id!=='all'))L.push({id:'aura:'+a.id,n:a.n,p:a.p})});
   SKINS.forEach(k=>{if(cart.skins.has(k.id))L.push({id:'skin:'+k.id,n:k.n+' skin',p:k.p})});
+  if(cart.custom)L.push({id:'custom:skin',n:'Custom Skin (talk to the owner after paying)',p:CUSTOM_PRICE});
   if(cart.boost!=null){const b=BOOST[cart.boost];L.push({id:'booster:'+b.d+'d',n:b.d+'-day booster',p:b.p})}
   if(cart.pass)L.push({id:'pass:season',n:'Season Pass (premium)',p:PASS_PRICE});
   if(cart.donate)L.push({id:'donate:'+Math.round(cart.donate*100),n:'Donation',p:cart.donate});
@@ -528,9 +546,10 @@ function update(){
   $('#sum').innerHTML=L.map(x=>`<b>${x.n}</b> ${money(x.p)}${x.month?' /month':''}`).join(' &nbsp;+&nbsp; ');
   $('#total').textContent=money(L.reduce((s,x)=>s+x.p,0));
 }
-$('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.skins.clear();cart.boost=null;cart.plus=false;cart.pass=false;cart.donate=0;$('#donAmt').value='';$('#donMsg').textContent='';
+$('#clear').onclick=()=>{cart.custom=false;$('#customPick').textContent='Add Custom Skin';cart.rank=null;cart.auras.clear();cart.skins.clear();cart.boost=null;cart.plus=false;cart.pass=false;cart.donate=0;$('#donAmt').value='';$('#donMsg').textContent='';
   document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));update()};
 $('#go').onclick=async()=>{
+  try{sessionStorage.vkc=cart.custom?'1':''}catch(e){}
   const u=$('#user').value.trim(),m=$('#msg');
   if(!/^[A-Za-z0-9_]{3,16}$/.test(u)){m.textContent='Enter your Minecraft username (3 to 16 letters, numbers or underscore).';m.style.display='block';$('#user').focus();return}
   m.style.display='none';
@@ -576,6 +595,7 @@ $('#plusPrice').textContent=money(PLUS_PRICE);
   const n=document.createElement('p');n.setAttribute('role','status');
   n.style.cssText='position:fixed;left:50%;top:1rem;transform:translateX(-50%);z-index:50;max-width:min(92vw,560px);padding:1rem 1.4rem;font-weight:600;border:2px solid var(--gold);background:var(--bg2);color:var(--text)';
   n.textContent=q.has('paid')?'Payment received, thank you! Your purchase arrives in game within a minute (join the server once if you never have).':'Payment cancelled. Nothing was charged.';
+  try{if(q.has('paid')&&sessionStorage.vkc){n.textContent='Payment received, thank you! Custom Skin: now talk to the owner (Discord ticket or in game) and tell them what you want.';sessionStorage.vkc=''}}catch(e){}
   document.body.append(n);setTimeout(()=>n.remove(),12000);history.replaceState(null,'',location.pathname)})();
 $('#plusPick').onclick=e=>{cart.plus=!cart.plus;e.currentTarget.setAttribute('aria-pressed',cart.plus);e.currentTarget.textContent=cart.plus?'Added':'Add VELKARIS+';update()};
 $('#ipText').textContent=CONFIG.ip;
