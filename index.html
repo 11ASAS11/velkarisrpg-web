@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VelkarisRPG | Ranks, Auras and Boosters</title>
 <meta name="description" content="VelkarisRPG is a Minecraft RPG server: mine, farm, fish and clear dungeons. Support the server with ranks, auras and boosters.">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -40,6 +41,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 
 .bar{display:flex;align-items:center;gap:1.25rem;padding-block:.75rem}
 .logo{font:700 1.5rem var(--head);text-decoration:none;letter-spacing:.04em}
 .logo b{color:var(--ember);font-weight:700}
+.logo{display:inline-flex;align-items:center;gap:.6rem}
+.logo img{display:block;width:40px;height:40px}
 nav{display:flex;gap:1.5rem;margin-left:auto}
 nav a{font-weight:500;text-decoration:none;color:var(--mute);transition:color .2s}
 nav a:hover{color:var(--text)}
@@ -144,6 +147,26 @@ select:focus,input:focus{border-color:var(--gold);outline:none}
 .aura p{color:var(--mute);font-size:.9rem;flex:1}
 @media(max-width:1000px){.auras{grid-template-columns:repeat(2,1fr)}.aura{border-bottom:1px solid var(--line)}}
 @media(max-width:520px){.auras{grid-template-columns:1fr}}
+/* skins */
+.skins{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-right:0;border-bottom:0}
+.skin{padding:1.4rem 1.3rem 1.3rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:.55rem}
+.skin h3{font-size:1.1rem}
+.skin p{color:var(--mute);font-size:.9rem;flex:1}
+.skin .fade{height:46px;background-size:300% 100%;animation:fade 7s ease-in-out infinite alternate}
+.skin .tag{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.skin.top{background:color-mix(in oklch,var(--gold) 8%,var(--bg2))}
+.skin .price{font-family:var(--body);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+@keyframes fade{from{background-position:0 0}to{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.skin .fade{animation:none}}
+@media(max-width:1000px){.skins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.skins{grid-template-columns:1fr}}
+
+/* skins */
+$('#skinsGrid').innerHTML=SKINS.map(k=>{const g='linear-gradient(90deg,'+k.c.concat(k.c[0]).join(',')+')';
+  return `<div class="skin${k.top?' top':''}"><div class="fade" style="background-image:${g}" aria-hidden="true"></div><span class="tag">${k.top?'Mythic skin':'Skin'}</span><h3>${k.n}</h3><p>${k.d}</p><div class="price">${money(k.p)}</div><button class="pick" type="button" data-k="${k.id}" aria-pressed="false">Select</button></div>`}).join('');
+$('#skinsGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;
+  const id=b.dataset.k;cart.skins.has(id)?cart.skins.delete(id):cart.skins.add(id);
+  document.querySelectorAll('#skinsGrid .pick').forEach(x=>x.setAttribute('aria-pressed',cart.skins.has(x.dataset.k)));update()});
 
 /* boosters */
 .boost{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
@@ -185,9 +208,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
 <a class="skip" href="#ranks">Skip to the store</a>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top">Velkaris<b>RPG</b></a>
+    <a class="logo" href="#top"><img src="logo.png" alt="" width="40" height="40">Velkaris<b>RPG</b></a>
     <nav aria-label="Store">
-      <a href="#ranks">Ranks</a><a href="#plus">VELKARIS+</a><a href="#auras">Auras</a><a href="#boosters">Boosters</a><a href="#pass">Season Pass</a><a href="#donate">Donate</a>
+      <a href="#ranks">Ranks</a><a href="#plus">VELKARIS+</a><a href="#auras">Auras</a><a href="#skins">Skins</a><a href="#boosters">Boosters</a><a href="#pass">Season Pass</a><a href="#donate">Donate</a>
     </nav>
     <button class="ip" id="ip" type="button" aria-label="Copy server address"><span id="ipText">play.velkarisrpg.net</span><span aria-hidden="true">copy</span></button>
   </div>
@@ -256,6 +279,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
       <p>Permanent boosts for your account. Buy once, keep forever. They stack with your rank.</p>
     </div>
     <div class="auras" id="aurasGrid"></div>
+  </div>
+</section>
+
+<section id="skins">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Skins</h2>
+      <p>Looks only, no stats. A custom helmet head, armor that fades through its own colors, and a new look for your weapon in hand. Wear them in game with /skins.</p>
+    </div>
+    <div class="skins" id="skinsGrid"></div>
   </div>
 </section>
 
@@ -390,7 +423,17 @@ const $=s=>document.querySelector(s);
 const money=n=>CONFIG.currency+n.toFixed(2);
 const PLUS_PRICE=10;
 const PASS_PRICE=9.99;
-const cart={rank:null,auras:new Set(),boost:null,plus:false,pass:false,donate:0};
+const SKINS = [
+  {id:'emberlord',n:'Emberlord',p:7.99,d:'Armor that burns from black to gold. Dragon helmet, blaze rod look.',c:['#6E0800','#FF2A00','#FF9A00','#FFD84A']},
+  {id:'frostbite',n:'Frostbite',p:7.99,d:'A cold wind in every step. Ghost helmet, breeze rod look.',c:['#FFFFFF','#BFEFFF','#4DC3FF','#1E5FD8']},
+  {id:'stormcaller',n:'Stormcaller',p:7.99,d:'Blue sparks that jump to white and gold. Lightning rod look.',c:['#1A2A6E','#3F6BFF','#9AF5FF','#FFF27A']},
+  {id:'voidwalker',n:'Voidwalker',p:8.99,d:'The dark between the stars, breathing. End rod look.',c:['#0B0418','#4B1A8C','#B04CFF','#FF5CF0']},
+  {id:'abyssal_tide',n:'Abyssal Tide',p:7.99,d:'The sea at night, from the deep to the surface. Trident look.',c:['#03223F','#0A5C8A','#00B3A4','#7FFFE8']},
+  {id:'verdant_spirit',n:'Verdant Spirit',p:5.99,d:'A forest waking up. Lotus crown helmet.',c:['#1E5B25','#4DB04A','#A6F04D','#F2FF9A']},
+  {id:'reapers_harvest',n:"Reaper's Harvest",p:8.99,d:'Black, then blood, then bone. Reaper helmet, bone look.',c:['#050507','#3B0A12','#8A1020','#D8CFB8']},
+  {id:'prismatic',n:'Prismatic',p:14.99,d:'Every color, forever. The rarest skin of the store.',c:['#FF3B3B','#FFA13B','#FFEE3B','#3BFF6E','#3BD8FF','#6B5BFF','#E03BFF'],top:true}
+];
+const cart={rank:null,auras:new Set(),skins:new Set(),boost:null,plus:false,pass:false,donate:0};
 
 /* strata art */
 (function(){
@@ -470,6 +513,7 @@ function lines(){
   if(cart.rank!=null)L.push({id:'rank:'+RANKS[cart.rank].id,n:RANKS[cart.rank].name+' rank',p:rankPrice(cart.rank)});
   const all=cart.auras.has('all');
   AURAS.forEach(a=>{if(cart.auras.has(a.id)&&!(all&&a.id!=='all'))L.push({id:'aura:'+a.id,n:a.n,p:a.p})});
+  SKINS.forEach(k=>{if(cart.skins.has(k.id))L.push({id:'skin:'+k.id,n:k.n+' skin',p:k.p})});
   if(cart.boost!=null){const b=BOOST[cart.boost];L.push({id:'booster:'+b.d+'d',n:b.d+'-day booster',p:b.p})}
   if(cart.pass)L.push({id:'pass:season',n:'Season Pass (premium)',p:PASS_PRICE});
   if(cart.donate)L.push({id:'donate:'+Math.round(cart.donate*100),n:'Donation',p:cart.donate});
@@ -482,7 +526,7 @@ function update(){
   $('#sum').innerHTML=L.map(x=>`<b>${x.n}</b> ${money(x.p)}${x.month?' /month':''}`).join(' &nbsp;+&nbsp; ');
   $('#total').textContent=money(L.reduce((s,x)=>s+x.p,0));
 }
-$('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.boost=null;cart.plus=false;cart.pass=false;cart.donate=0;$('#donAmt').value='';$('#donMsg').textContent='';
+$('#clear').onclick=()=>{cart.rank=null;cart.auras.clear();cart.skins.clear();cart.boost=null;cart.plus=false;cart.pass=false;cart.donate=0;$('#donAmt').value='';$('#donMsg').textContent='';
   document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));update()};
 $('#go').onclick=async()=>{
   const u=$('#user').value.trim(),m=$('#msg');
@@ -517,7 +561,10 @@ $('#go').onclick=async()=>{
   const ownAuras=list=>{const all=list.includes('all');
     document.querySelectorAll('#aurasGrid .pick').forEach(b=>{const o=all||list.includes(b.dataset.a);
       b.disabled=o;b.style.opacity=o?.35:1;b.textContent=o?'Owned':'Select';
-      if(o&&cart.auras.delete(b.dataset.a))b.setAttribute('aria-pressed','false')});update()};
+      if(o&&cart.auras.delete(b.dataset.a))b.setAttribute('aria-pressed','false')});
+    document.querySelectorAll('#skinsGrid .pick').forEach(b=>{const o=list.includes('s_'+b.dataset.k);
+      b.disabled=o;b.style.opacity=o?.35:1;b.textContent=o?'Owned':'Select';
+      if(o&&cart.skins.delete(b.dataset.k))b.setAttribute('aria-pressed','false')});update()};
   const sync=(from,to)=>from.addEventListener('input',()=>{to.value=from.value;clearTimeout(tm);tm=setTimeout(()=>look(from.value.trim()),450)});
   sync(who,usr);sync(usr,who);
 })();
