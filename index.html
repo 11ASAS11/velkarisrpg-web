@@ -249,6 +249,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
       <img src="img/rank-plus.webp" alt="VELKARIS+" width="656" height="176" loading="lazy">
       <p class="plus-price"><span id="plusPrice"></span><small>/ month</small></p>
       <p class="plus-note">Works with any rank, even with no rank. Cancel when you like: the perks stay until the month you paid for ends.</p>
+      <p class="plus-note" id="cancelNote">To cancel, open a ticket on our Discord.</p>
       <button class="btn plus-pick" id="plusPick" type="button" aria-pressed="false">Add VELKARIS+</button>
     </div>
     <div>
@@ -321,7 +322,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
       <li><strong>Free for everyone</strong>2 Valor Tokens every level, a bonus every 10 levels and two titles.</li>
       <li><strong>Premium track</strong>4 Valor Tokens and 5,000,000 coins every level, plus 40 extra tokens every 10 levels.</li>
       <li><strong>Exclusive cosmetics</strong>Two particle auras (Stormcall, Soulflame), two pets (Glacier Wolf, Season Phoenix) and a season champion title. No stats are sold: only rewards.</li>
-      <li><strong>One season at a time</strong>The premium track covers the current season. Progress resets when a new one starts.</li>
+      <li><strong>One season at a time</strong>The premium track covers the current season. Bought in its last 7 days, it also covers the next one. Progress resets when a new season starts, and unclaimed rewards are collected for you.</li>
     </ul>
   </div>
 </section>
@@ -380,7 +381,9 @@ const CONFIG = {
   ip: 'play.velkarisrpg.net',
   currency: '€',
   // Store backend (store-worker on Cloudflare). It builds the Stripe checkout and sets the prices.
-  storeApi: 'https://velkaris-store.velkaris.workers.dev'
+  storeApi: 'https://velkaris-store.velkaris.workers.dev',
+  // Stripe customer portal login link (Stripe Dashboard > Settings > Billing > Customer portal). Empty = cancel by Discord ticket.
+  portalUrl: ''
 };
 
 const RANKS = [
@@ -578,6 +581,7 @@ $('#go').onclick=async()=>{
   sync(who,usr);sync(usr,who);
 })();
 $('#plusPrice').textContent=money(PLUS_PRICE);
+if(CONFIG.portalUrl)$('#cancelNote').innerHTML='<a href="'+CONFIG.portalUrl+'" target="_blank" rel="noopener">Manage or cancel your subscription</a>';
 // back from Stripe: say what happens next
 (()=>{const q=new URLSearchParams(location.search);if(!q.has('paid')&&!q.has('cancel'))return;
   const n=document.createElement('p');n.setAttribute('role','status');
