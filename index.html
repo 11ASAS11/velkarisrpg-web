@@ -8,243 +8,154 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:oklch(0.17 0.055 290);
-  --bg2:oklch(0.22 0.07 292);
-  --line:oklch(0.36 0.09 295);
-  --text:oklch(0.97 0.02 300);
-  --mute:oklch(0.8 0.06 300);
-  --ember:oklch(0.9 0.23 130);
-  --ember-d:oklch(0.62 0.2 140);
-  --gold:oklch(0.84 0.19 75);
-  --pink:oklch(0.72 0.26 345);
-  --cyan:oklch(0.86 0.15 205);
-  --ok:oklch(0.78 0.15 150);
-  --no:oklch(0.55 0.04 30);
-  --ease:cubic-bezier(.16,1,.3,1);
-  --head:'Pixelify Sans',ui-monospace,monospace;
-  --body:'Hanken Grotesk',system-ui,sans-serif;
-}
+:root{--bg:oklch(0.19 0.025 255);--panel:oklch(0.245 0.03 255);--panel2:oklch(0.29 0.035 255);--line:oklch(0.37 0.035 255);--text:oklch(0.96 0.01 250);--mute:oklch(0.76 0.03 250);--gold:oklch(0.84 0.15 85);--buy:oklch(0.74 0.17 148);--buy-d:oklch(0.52 0.13 148);--ember:var(--buy);--ok:var(--buy);--no:oklch(0.55 0.03 260);--pink:oklch(0.65 0.2 20);--bg2:var(--panel);--ease:cubic-bezier(.16,1,.3,1);--head:'Lilita One',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.55 var(--body);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums tabular-nums}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
-h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;letter-spacing:.01em}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--gold);color:#000;padding:.5rem 1rem;z-index:99}
-
-/* top bar */
-header{position:sticky;top:0;z-index:20;background:color-mix(in oklch,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
-.bar{display:flex;align-items:center;gap:1.25rem;padding-block:.75rem}
-.logo{font:700 1.5rem var(--head);text-decoration:none;letter-spacing:.04em}
-.logo b{color:var(--ember);font-weight:700}
-.logo{display:inline-flex;align-items:center;gap:.6rem}
-.logo img{display:block;width:40px;height:40px}
-nav{display:flex;gap:1.5rem;margin-left:auto}
-nav a{font-weight:500;text-decoration:none;color:var(--mute);transition:color .2s}
-nav a:hover{color:var(--text)}
-.ip{font:500 .95rem var(--head);border:1px solid var(--line);background:var(--bg2);color:var(--gold);padding:.5rem .9rem;cursor:pointer;display:inline-flex;gap:.6rem;align-items:center}
-.ip:hover{border-color:var(--gold)}
-@media(max-width:760px){nav{display:none}.ip{margin-left:auto}}
-
-/* hero */
-.hero{position:relative;overflow:hidden;padding-block:clamp(3.5rem,9vw,7rem) clamp(3rem,6vw,5rem);border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:-30% -10% auto 45%;height:120%;background:radial-gradient(closest-side,oklch(0.72 0.26 345 / .35),transparent),radial-gradient(closest-side at 30% 70%,oklch(0.86 0.15 205 / .25),transparent);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:linear-gradient(90deg,#22ff77,#c6ff1f,#18e8ff,#3d7bff,#ff7b1a,#ffcc1a,#e040ff)}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;position:relative}
-.eyebrow{font:500 .9rem var(--head);color:var(--ember);letter-spacing:.14em;text-transform:uppercase;margin-bottom:1rem}
-h1{font-size:clamp(2.8rem,7vw,5.6rem)}
-h1 em{font-style:normal;color:var(--ember)}
-.lede{max-width:46ch;color:var(--mute);font-size:1.15rem;margin-top:1.5rem}
-.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
-.btn{font:700 1rem var(--head);letter-spacing:.04em;text-decoration:none;border:0;cursor:pointer;padding:.9rem 1.5rem;background:var(--ember);color:oklch(0.17 0.04 150);box-shadow:0 4px 0 var(--ember-d);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ember-d)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ember-d)}
-.btn.alt{background:transparent;color:var(--text);box-shadow:inset 0 0 0 2px var(--line)}
-.btn.alt:hover{box-shadow:inset 0 0 0 2px var(--text)}
-.strata{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;aspect-ratio:14/12;image-rendering:pixelated}
-.strata i{display:block;opacity:0;transform:scale(.6);animation:pop .5s var(--ease) forwards}
-@keyframes pop{to{opacity:1;transform:none}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.strata{max-width:420px}}
-
-/* sections */
-section{padding-block:clamp(3.5rem,7vw,6rem)}
-.sec-head{max-width:60ch;margin-bottom:2.5rem}
-.sec-head h2{font-size:clamp(2rem,4.5vw,3.2rem)}
-.sec-head p{color:var(--mute);margin-top:.9rem}
-
-/* rank ladder: tiles climb in height, each in its own colour */
-.ladder{display:grid;grid-template-columns:repeat(7,1fr);gap:.8rem;align-items:end;margin-bottom:2.5rem}
-.rk{--c:#fff;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;padding:1rem .7rem 1.1rem;border:2px solid color-mix(in oklch,var(--c) 70%,transparent);background:linear-gradient(180deg,color-mix(in oklch,var(--c) 22%,var(--bg2)),var(--bg2) 70%);box-shadow:0 0 0 1px oklch(0 0 0 / .25),0 14px 40px -18px var(--c);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
-.rk:hover{transform:translateY(-6px);box-shadow:0 0 0 1px oklch(0 0 0 / .25),0 22px 50px -14px var(--c)}
-.rk img{width:100%;max-width:190px;height:auto;margin:1.2rem 0 .6rem;image-rendering:pixelated}
-.rk h3{font-size:1.15rem;color:var(--c);letter-spacing:.06em}
-.rk .m{font:700 1.5rem var(--head);color:var(--text)}
-.rk .m small{display:block;font:500 .75rem var(--body);color:var(--mute)}
-.rk .price{font-size:1.25rem}
-.rk .pick{margin-top:.4rem}
-.rk .pick[aria-pressed=true]{background:var(--c);border-color:var(--c);color:oklch(0.17 0.05 290)}
-.rk.best::before{content:"BEST VALUE";position:absolute;top:-.8rem;font:700 .7rem var(--head);letter-spacing:.12em;background:var(--pink);color:var(--text);padding:.2rem .55rem}
-@media(max-width:1000px){.ladder{grid-template-columns:repeat(4,1fr);align-items:stretch}.rk{min-height:0!important}}
-@media(max-width:560px){.ladder{grid-template-columns:repeat(2,1fr)}}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1;letter-spacing:.01em}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--gold);color:#111;padding:.5rem 1rem;z-index:99}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tag img{height:30px;width:auto;max-width:100%;image-rendering:pixelated;display:block;margin:auto}
 
-/* VELKARIS+ monthly pass */
-.plus{background:linear-gradient(180deg,oklch(0.24 0.09 60 / .55),transparent 70%),var(--bg);border-block:2px solid oklch(0.78 0.17 70 / .6)}
-.plus-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.plus-card{display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
-.plus-card img{width:100%;max-width:440px;height:auto;image-rendering:pixelated}
-.plus-price{font:700 clamp(2.6rem,6vw,3.8rem) var(--head);color:var(--gold);line-height:1}
-.plus-price small{font:500 1rem var(--body);color:var(--mute);margin-left:.5rem}
-.plus-note{color:var(--mute);max-width:42ch}
-.plus-pick{background:var(--gold);box-shadow:0 4px 0 oklch(0.55 0.15 50);color:oklch(0.2 0.05 60)}
-.plus-pick[aria-pressed=true]{background:var(--text);box-shadow:0 4px 0 var(--mute)}
-.gold{color:var(--gold)}
-.plus-strip{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin:0 0 2.5rem;padding:.9rem 1.2rem;border:2px solid oklch(0.78 0.17 70 / .7);background:oklch(0.26 0.08 60 / .5);color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
-.plus-strip:hover{border-color:var(--gold);transform:translateY(-2px)}
-.plus-strip img{height:44px;width:auto;image-rendering:pixelated}
-.plus-strip span{flex:1;min-width:220px;color:var(--mute)}
-.plus-strip b{color:var(--text)}
-.plus-strip strong{font:700 1.3rem var(--head);color:var(--gold)}
-.perks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;padding:0}
-.perks strong{display:block;font:700 1.1rem var(--head);color:var(--text);margin-bottom:.25rem}
-.perks li{color:var(--mute);padding-top:.8rem;border-top:2px solid oklch(0.78 0.17 70 / .45)}
-.perks code{color:var(--gold);font-size:.95em}
-@media(max-width:860px){.plus-in{grid-template-columns:1fr}}
-@media(max-width:520px){.perks{grid-template-columns:1fr}}
+.banner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;padding:2.2rem max(1.25rem,calc((100% - 1200px)/2)) 3.4rem;background:linear-gradient(oklch(0.19 0.025 255/.25),oklch(0.19 0.025 255/.35) 60%,var(--bg)),url(img/banner.jpg) center 55%/cover}
+.logo{display:flex;flex-direction:column;align-items:center;text-decoration:none;text-shadow:0 3px 14px #000c}
+.logo img{width:96px;height:96px;filter:drop-shadow(0 8px 16px #0009)}
+.logo h1{font-size:clamp(2.2rem,5vw,3.6rem)}.logo b{color:var(--gold);font-weight:400}
+.logo span{font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:.75rem}
+.ip,.cartbtn{font:400 1.2rem var(--head);color:var(--text);background:oklch(0.19 0.025 255/.85);border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem;cursor:pointer;text-align:left;text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
+.ip{justify-self:start}.cartbtn{justify-self:end;text-align:right}
+.ip:hover,.cartbtn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ip small,.cartbtn small{display:block;font:500 .75rem var(--body);color:var(--mute)}
+.cartbtn b{font-weight:400;color:var(--gold)}
 
-/* ranks table */
-.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--bg2)}
-table{border-collapse:collapse;width:100%;min-width:1040px}
-th,td{padding:.8rem .9rem;text-align:center;border-bottom:1px solid var(--line);font-size:.95rem}
-th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg2);color:var(--mute);min-width:190px;z-index:1}
-thead th{padding-block:1.4rem 1rem;vertical-align:bottom}
-.tag{display:inline-block}
-td.y{color:var(--ok);font-weight:700}
-td.n{color:var(--no)}
-td.top,th.top{background:color-mix(in oklch,var(--gold) 7%,var(--bg2))}
-.price{font:700 1.5rem var(--head)}
-.price small{display:block;font:400 .8rem var(--body);color:var(--mute)}
-tfoot td{border-bottom:0;padding-block:1.2rem}
-.pick{width:100%;font:700 .95rem var(--head);padding:.7rem .5rem;background:transparent;color:var(--text);border:2px solid var(--line);cursor:pointer;transition:all .2s var(--ease)}
-.pick:hover{border-color:var(--ember);color:var(--ember)}
-.pick[aria-pressed=true]{background:var(--ember);color:oklch(0.17 0.04 150);border-color:var(--ember)}
-.cur{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1rem;color:var(--mute);font-size:.95rem}
-select,input[type=text]{font:500 1rem var(--body);background:var(--bg);color:var(--text);border:2px solid var(--line);padding:.6rem .8rem}
-select:focus,input:focus{border-color:var(--gold);outline:none}
+.tabs{position:sticky;top:0;z-index:20;display:flex;justify-content:safe center;gap:.3rem;overflow-x:auto;padding:.55rem 1rem;background:var(--panel);border-block:1px solid var(--line);margin-top:-1.4rem}
+.tabs a{font:400 1.05rem var(--head);text-decoration:none;white-space:nowrap;padding:.55rem 1.05rem;border-radius:8px;color:var(--mute);transition:background .2s,color .2s}
+.tabs a:hover{background:var(--panel2);color:var(--text)}
+.tabs a[aria-current=page]{background:var(--gold);color:oklch(0.2 0.04 85)}
 
-/* auras */
-.auras{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line)}
-.aura{padding:1.6rem 1.3rem 1.4rem;border-right:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:.5rem}
-.aura:last-child{border-right:0;background:color-mix(in oklch,var(--gold) 8%,var(--bg2))}
-.orb{width:44px;height:44px;border:3px solid;display:grid;place-items:center;font:700 1.1rem var(--head);margin-bottom:.5rem}
-.aura h3{font-size:1.15rem}
-.aura .big{font:700 1.7rem var(--head)}
-.aura p{color:var(--mute);font-size:.9rem;flex:1}
-@media(max-width:1000px){.auras{grid-template-columns:repeat(2,1fr)}.aura{border-bottom:1px solid var(--line)}}
-@media(max-width:520px){.auras{grid-template-columns:1fr}}
-/* skins */
-.skins{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-right:0;border-bottom:0}
-.skin{padding:1.4rem 1.3rem 1.3rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:.55rem}
-.skin h3{font-size:1.1rem}
-.skin p{color:var(--mute);font-size:.9rem;flex:1}
-.skin .shot{width:100%;height:auto;background:#1c1536;image-rendering:pixelated}
-.skin .fade{height:46px;background-size:300% 100%;animation:fade 7s ease-in-out infinite alternate}
-.skin .tag{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.skin .brush{width:100%;aspect-ratio:300/420;background:#1c1536;display:block}
-.skin .note{color:var(--text);font-size:.85rem}
-.skin.top{background:color-mix(in oklch,var(--gold) 8%,var(--bg2))}
-.skin .price{font-family:var(--body);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
-@keyframes fade{from{background-position:0 0}to{background-position:100% 0}}
-@media(prefers-reduced-motion:reduce){.skin .fade{animation:none}}
-@media(max-width:1000px){.skins{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.skins{grid-template-columns:1fr}}
+.shell{width:min(1200px,100% - 2rem);margin:1.8rem auto 3rem;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:1.4rem;align-items:start}
+main:focus{outline:0}
+[data-view]{display:none;scroll-margin-top:90px}[data-view].on{display:block;animation:in .35s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.sec-head{margin-bottom:1.3rem!important;max-width:68ch}.sec-head h2{font-size:2.1rem}.sec-head p{color:var(--mute);margin-top:.3rem}
 
-/* boosters */
-.boost{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-.opts{display:grid;gap:.7rem}
-.opt{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border:2px solid var(--line);background:var(--bg2);cursor:pointer;font:500 1.05rem var(--body);color:var(--text);text-align:left;transition:border-color .2s}
-.opt:hover{border-color:var(--mute)}
-.opt[aria-pressed=true]{border-color:var(--ember)}
-.opt span:first-child{font:700 1.2rem var(--head)}
-.save{color:var(--ok);font-size:.85rem;margin-left:.6rem}
-.give{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.give .opt{padding:.7rem 1rem;font:700 1.05rem var(--head)}
-.give input[type=number]{width:9rem;font:700 1.15rem var(--head);background:var(--bg);color:var(--text);border:2px solid var(--line);padding:.65rem .8rem}
-.give input[type=number]:focus{border-color:var(--ember);outline:none}
-.facts{display:grid;gap:1.1rem;list-style:none;padding:0}
-.facts li{padding-left:1.3rem;position:relative;color:var(--mute)}
-.facts li::before{content:"";position:absolute;left:0;top:.55em;width:.55rem;height:.55rem;background:var(--ember)}
-.facts strong{color:var(--text);display:block}
-@media(max-width:860px){.boost{grid-template-columns:1fr}}
+aside{display:grid;gap:1rem;position:sticky;top:72px;max-height:calc(100vh - 84px);overflow:auto}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.1rem}
+.box h2{font-size:1.15rem;margin-bottom:.7rem}
+.hint,.help p,.empty{color:var(--mute);font-size:.88rem}.hint{margin-top:.5rem}
+input[type=text],input[type=number]{width:100%;font:500 1rem var(--body);color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.7rem .8rem}
+#sum{list-style:none;padding:0}
+#sum li{display:flex;gap:.6rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+#sum li span{flex:1}#sum li b{color:var(--gold);white-space:nowrap}
+#sum button{background:var(--panel2);border:0;color:var(--mute);border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:1rem}#sum button:hover{color:var(--text);background:var(--pink)}
+.totalrow{display:flex;justify-content:space-between;align-items:baseline;margin:.8rem 0}#total{font:400 1.7rem var(--head);color:var(--gold)}
+#order:not(.on) .totalrow,#order:not(.on) .btn,#order:not(.on) .linkbtn{display:none}#order.on .empty{display:none}
+#msg{display:none;color:oklch(0.75 0.17 25);font-size:.85rem;margin-bottom:.6rem}
+.btn{width:100%;font:400 1.15rem var(--head);cursor:pointer;border:0;border-radius:8px;padding:.85rem 1rem;background:var(--buy);color:oklch(0.17 0.05 150);box-shadow:0 3px 0 var(--buy-d);transition:transform .15s var(--ease),filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(3px);box-shadow:none}
+.linkbtn{display:block;margin:.7rem auto 0;background:0;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:500 .85rem var(--body)}
 
-/* order bar */
-#order{position:sticky;bottom:0;z-index:15;background:var(--bg2);border-top:2px solid var(--ember);transform:translateY(110%);transition:transform .4s var(--ease)}
-#order.on{transform:none}
-#order .wrap{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding-block:1rem}
-#sum{flex:1;min-width:220px}
-#sum b{font-family:var(--head)}
-#total{font:700 1.5rem var(--head);color:var(--gold)}
-#user,#who{width:220px}
-#msg{color:var(--no);font-size:.85rem;width:100%;display:none}
+.pick{width:100%;font:400 1rem var(--head);letter-spacing:.02em;padding:.65rem .6rem;border:0;border-radius:8px;background:var(--buy);color:oklch(0.17 0.05 150);box-shadow:0 3px 0 var(--buy-d);cursor:pointer;transition:filter .15s,transform .15s var(--ease)}
+.pick:hover:not(:disabled){filter:brightness(1.1)}.pick:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.pick[aria-pressed=true]{background:var(--gold);box-shadow:0 3px 0 oklch(0.6 0.12 75)}
+.pick[aria-pressed=true]:not([data-i]):not(#plusPick){font-size:0}.pick[aria-pressed=true]:not([data-i]):not(#plusPick)::after{content:"✓ Added";font-size:1rem}
+.pick:disabled{background:var(--panel2);color:var(--mute);box-shadow:none;cursor:default}
+.price{font:400 1.45rem var(--head)}.price small{display:block;font:400 .75rem var(--body);color:var(--mute)}
 
-footer{border-top:1px solid var(--line);padding-block:2.5rem;color:var(--mute);font-size:.9rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.strata i{opacity:1;transform:none}html{scroll-behavior:auto}}
-/* Numbers: the pixel face made 2 and 3 look like 8 at small sizes. Prices, multipliers and totals use the clean body face with even lining figures. */
-.rk .m,.plus-price,.plus-strip strong,.price,.aura .big,#total,#sum b,.opt span,.orb{font-family:var(--body);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum";letter-spacing:0}
-.price,#total,.rk .m,.aura .big{font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.tile{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:1rem;border-radius:12px;border:1px solid var(--line);overflow:hidden;text-decoration:none;background:linear-gradient(transparent 30%,oklch(0.15 0.02 255/.92)),var(--bg-img) center/cover;transition:transform .25s var(--ease),border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:var(--gold)}
+.t-ranks,.t-plus{grid-column:span 3;min-height:250px}.t-donate{grid-column:span 6;min-height:130px}
+.tile img{position:absolute;top:1rem;left:50%;translate:-50% 0;max-width:70%;max-height:62%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 14px #000b)}
+.tile b{display:block;font:400 1.6rem var(--head)}.tile small{color:var(--mute);font-size:.9rem}
+
+.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem}
+.rk{--c:#fff;position:relative;display:flex;flex-direction:column;text-align:center;gap:.5rem;padding:1rem;border-radius:12px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);transition:transform .25s var(--ease)}
+.rk:hover{transform:translateY(-4px)}
+.rk.best::after{content:"Best value";position:absolute;top:.5rem;right:.5rem;font:400 .75rem var(--head);background:var(--pink);border-radius:5px;padding:.15rem .45rem}
+.rk img{width:100%;height:96px;object-fit:contain;margin-top:.8rem;image-rendering:pixelated}
+.rk .m{font:400 1.6rem var(--head);color:var(--c)}.rk .m small{display:block;font:500 .75rem var(--body);color:var(--mute)}
+.rk ul{list-style:none;padding:.6rem 0;border-block:1px solid var(--line);font-size:.85rem;color:var(--mute);flex:1}
+.compare{margin-top:1.4rem}.compare summary{cursor:pointer;font:400 1.1rem var(--head);padding:.8rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.tablewrap{overflow-x:auto;margin-top:.6rem;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:900px}th,td{padding:.6rem .5rem;text-align:center;border-bottom:1px solid var(--line);font-size:.85rem}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);color:var(--mute);min-width:170px}
+td.y{color:var(--ok);font-weight:700}td.n{color:var(--no)}.tag img{height:24px;width:auto;image-rendering:pixelated}tfoot .price{font-size:1.1rem}
+
+.plus-in{display:grid;gap:1.2rem}
+.plus-card,.plus-in>div:last-child{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.plus-card{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;border-color:var(--gold)}.plus-card img{width:100%;max-width:360px;image-rendering:pixelated;height:auto}
+.plus-price{font:400 3rem var(--head);color:var(--gold);line-height:1}.plus-price small{font:500 1rem var(--body);color:var(--mute);margin-left:.5rem}.plus-note{color:var(--mute)}
+.plus-pick{background:var(--gold);box-shadow:0 3px 0 oklch(0.6 0.12 75);max-width:360px}.gold{color:var(--gold)}
+.perks,.facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.8rem}
+.perks li,.facts li{background:var(--panel2);border-radius:10px;padding:.9rem 1rem;color:var(--mute);font-size:.93rem}
+.perks strong,.facts strong{display:block;color:var(--text);font:400 1.05rem var(--head);margin-bottom:.2rem}.perks code{color:var(--gold)}
+
+.auras,.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.aura,.skin{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:transform .25s var(--ease),border-color .2s}
+.aura:hover,.skin:hover{transform:translateY(-4px);border-color:var(--mute)}
+.aura{text-align:center}.orb{width:64px;height:64px;margin:auto;border:3px solid;border-radius:50%;display:grid;place-items:center;font:400 1.6rem var(--head);box-shadow:0 0 28px -6px currentColor,inset 0 0 18px -6px currentColor}
+.aura h3,.skin h3{font-size:1.2rem}.aura .big{font:400 1.7rem var(--head)}.aura p,.skin p{color:var(--mute);font-size:.88rem;flex:1}
+.skin.top{border-color:var(--gold)}
+.skin .shot,.skin .brush{width:100%;height:auto;aspect-ratio:300/420;background:oklch(0.16 0.03 265);border-radius:8px;image-rendering:pixelated}
+.skin .fade{height:10px;border-radius:5px;background-size:300% 100%;animation:fade 7s ease-in-out infinite alternate}@keyframes fade{to{background-position:100% 0}}
+.skin .tag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}.skin .note{color:var(--text);flex:0}
+
+.boost{display:grid;gap:1.2rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
+.opt{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:1.4rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);cursor:pointer;font:400 1.3rem var(--head);transition:transform .2s var(--ease),border-color .2s}
+.opt:hover{transform:translateY(-3px);border-color:var(--mute)}.opt[aria-pressed=true]{border-color:var(--gold);background:var(--panel2)}
+.opt>span:last-child{color:var(--gold)}.save{display:block;font:600 .8rem var(--body);color:var(--buy);text-align:center}
+.give{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.give .opt{padding:.8rem 1.4rem}.give input[type=number]{width:11rem}.give .pick{width:auto;padding-inline:1.2rem}
+
+footer{border-top:1px solid var(--line);padding:2rem 1rem;text-align:center;color:var(--mute);font-size:.85rem}
+@media(max-width:920px){.shell{grid-template-columns:1fr}aside{position:static;max-height:none}}
+@media(max-width:700px){.banner{grid-template-columns:1fr 1fr;padding-top:1.4rem}.logo{grid-column:1/-1;grid-row:1}.tabs{justify-content:start}.tile,.t-ranks,.t-plus,.t-donate{grid-column:span 6}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* name and checkout live on top of the products */
+.shell{grid-template-columns:minmax(0,1fr)}
+aside{order:-1;position:static;max-height:none;overflow:visible;grid-template-columns:300px minmax(0,1fr);align-items:stretch}
+#order{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+#sum{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.4rem}#sum:empty{display:none}
+#sum li{border:0;background:var(--panel2);border-radius:8px;padding:.3rem .3rem .3rem .7rem}
+.totalrow{margin:0;gap:.6rem;margin-right:auto}
+#order .btn{width:auto;min-width:220px}#order .linkbtn{margin:0;order:2}#order .btn{order:3}#msg{flex:1 1 100%;order:4;margin:0}
+@media(max-width:700px){aside{grid-template-columns:minmax(0,1fr)}#order .btn{width:100%}}
 </style>
 </head>
 <body>
-<a class="skip" href="#ranks">Skip to the store</a>
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="#top"><img src="logo.png" alt="" width="40" height="40">Velkaris<b>RPG</b></a>
-    <nav aria-label="Store">
-      <a href="#ranks">Ranks</a><a href="#plus">VELKARIS+</a><a href="#auras">Auras</a><a href="#skins">Skins</a><a href="#boosters">Boosters</a><a href="#pass">Season Pass</a><a href="#donate">Donate</a>
-    </nav>
-    <button class="ip" id="ip" type="button" aria-label="Copy server address"><span id="ipText">play.velkarisrpg.net</span><span aria-hidden="true">copy</span></button>
-  </div>
+<a class="skip" href="#content">Skip to the store</a>
+<header class="banner">
+  <button class="ip" id="ip" type="button" aria-label="Copy server address"><small>Server address · click to copy</small><span id="ipText">play.velkarisrpg.net</span></button>
+  <a class="logo" href="#home"><img src="logo.png" alt="" width="96" height="96"><h1>Velkaris<b>RPG</b></h1><span>Official store</span></a>
+  <a class="cartbtn" href="#cart"><small>Your cart</small><span><b id="count">0</b> items · <b id="total2">€0.00</b></span></a>
 </header>
+<nav class="tabs" aria-label="Store categories"><a href="#home" data-tab="home">Home</a><a href="#ranks" data-tab="ranks">Ranks</a><a href="#plus" data-tab="plus">VELKARIS+</a><a href="#auras" data-tab="auras">Auras</a><a href="#skins" data-tab="skins">Skins</a><a href="#boosters" data-tab="boosters">Boosters</a><a href="#pass" data-tab="pass">Season Pass</a><a href="#donate" data-tab="donate">Donate</a></nav>
 
-<main id="top">
-<div class="hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Minecraft RPG server</p>
-      <h1>Dig deeper.<br><em>Hit harder.</em></h1>
-      <p class="lede">Mine ore, grow crops, fish the lake and take a party into the dungeons. Every purchase keeps the server running and speeds up your climb. Nothing here locks content, it only makes the grind kinder.</p>
-      <div class="cta"><a class="btn" href="#ranks">Browse ranks</a><a class="btn plus-pick" href="#plus">VELKARIS+ · €10/month</a><a class="btn alt" href="#boosters">Server boosters</a></div>
-    </div>
-    <div class="strata" id="strata" aria-hidden="true"></div>
-  </div>
-</div>
-
-<section id="ranks">
-  <div class="wrap">
+<div class="shell">
+<main id="content" tabindex="-1">
+<section id="home" data-view>
+<div class="sec-head"><h2>Pick a category</h2><p>Every purchase keeps the server running. Items arrive in game within a minute.</p></div>
+<div class="tiles"><a class="tile t-ranks" href="#ranks" style="--bg-img:url(img/t-mine.jpg)"><img src="img/rank-mvpppp.webp" alt=""><span><b>Ranks</b><small>From €4.99, one payment</small></span></a><a class="tile t-plus" href="#plus" style="--bg-img:url(img/t-grove.jpg)"><img src="img/rank-plus.webp" alt=""><span><b>VELKARIS+</b><small>€10 a month</small></span></a><a class="tile t-auras" href="#auras" style="--bg-img:url(img/t-grotto.jpg)"><span><b>Auras</b><small>Permanent boosts</small></span></a><a class="tile t-skins" href="#skins" style="--bg-img:url(img/t-rift.jpg)"><img src="img/skins/prismatic.png" alt=""><span><b>Skins</b><small>Looks only</small></span></a><a class="tile t-boosters" href="#boosters" style="--bg-img:url(img/t-farm.jpg)"><span><b>Boosters</b><small>x2 for the whole server</small></span></a><a class="tile t-pass" href="#pass" style="--bg-img:url(img/t-lake.jpg)"><span><b>Season Pass</b><small>€9.99 a season</small></span></a><a class="tile t-donate" href="#donate" style="--bg-img:url(img/t-lava.jpg)"><span><b>Donate</b><small>Any amount</small></span></a></div>
+</section>
+<section id="ranks" data-view>
+  <div>
     <div class="sec-head">
       <h2>Ranks</h2>
-      <p>One payment, yours for good. Each rank includes everything in the ones below it. Already have a rank? Type your name below: we find it and you only pay the difference.</p>
+      <p>One payment, yours for good. Each rank includes everything in the ones below it. Already have a rank? Type your name in the box on the side: we find it and you only pay the difference.</p>
     </div>
-    <a class="plus-strip" href="#plus"><img src="img/rank-plus.webp" alt="VELKARIS+" width="164" height="44"><span><b>New: monthly pass.</b> Gold + on your name, x1.15 coins and XP, daily rewards. Works with any rank.</span><strong>€10 / month</strong></a>
     <div class="ladder" id="ladder"></div>
-    <div class="cur"><label for="who">Your Minecraft name</label>
-      <input id="who" type="text" placeholder="Steve" maxlength="16" autocomplete="off" spellcheck="false">
-      <span id="whoMsg" aria-live="polite">Type it to see your upgrade price.</span>
-      <select id="have" hidden aria-hidden="true"><option value="-1">None</option></select></div>
-    <div class="tablewrap">
+    <details class="compare"><summary>Compare all ranks</summary><div class="tablewrap">
       <table id="rt"><caption class="skip">Rank comparison</caption></table>
-    </div>
+    </div></details>
   </div>
 </section>
 
-<section id="plus" class="plus" style="scroll-margin-top:70px">
-  <div class="wrap plus-in">
+<section id="plus" data-view>
+  <div class="plus-in">
     <div class="plus-card">
       <img src="img/rank-plus.webp" alt="VELKARIS+" width="656" height="176" loading="lazy">
       <p class="plus-price"><span id="plusPrice"></span><small>/ month</small></p>
@@ -269,8 +180,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   </div>
 </section>
 
-<section id="auras" style="background:var(--bg2);border-block:1px solid var(--line)">
-  <div class="wrap">
+<section id="auras" data-view>
+  <div>
     <div class="sec-head">
       <h2>Auras</h2>
       <p>Permanent boosts for your account. Buy once, keep forever. They stack with your rank.</p>
@@ -279,8 +190,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   </div>
 </section>
 
-<section id="skins">
-  <div class="wrap">
+<section id="skins" data-view>
+  <div>
     <div class="sec-head">
       <h2>Skins</h2>
       <p>Looks only, no stats. A custom helmet head, armor that fades through its own colors, and a new look for your weapon in hand. Wear them in game with /skins.</p>
@@ -289,8 +200,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   </div>
 </section>
 
-<section id="boosters">
-  <div class="wrap boost">
+<section id="boosters" data-view>
+  <div class="boost">
     <div>
       <div class="sec-head" style="margin-bottom:1.5rem">
         <h2>Global Booster</h2>
@@ -307,8 +218,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   </div>
 </section>
 
-<section id="pass">
-  <div class="wrap boost">
+<section id="pass" data-view>
+  <div class="boost">
     <div>
       <div class="sec-head" style="margin-bottom:1.5rem">
         <h2>Season Pass</h2>
@@ -327,8 +238,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
   </div>
 </section>
 
-<section id="donate">
-  <div class="wrap boost">
+<section id="donate" data-view>
+  <div class="boost">
     <div>
       <div class="sec-head" style="margin-bottom:1.5rem">
         <h2>Donate</h2>
@@ -352,28 +263,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-betwee
     </ul>
   </div>
 </section>
-</section>
-</section>
 </main>
 
-<div id="order" aria-live="polite">
-  <div class="wrap">
-    <div id="sum"></div>
-    <label class="skip" for="user">Minecraft username</label>
-    <input id="user" type="text" placeholder="Minecraft username" maxlength="16" autocomplete="off" spellcheck="false">
-    <span id="total"></span>
-    <button class="btn" id="go" type="button">Checkout</button>
-    <button class="btn alt" id="clear" type="button">Clear</button>
-    <p id="msg" role="alert"></p>
+<aside>
+  <div class="box">
+    <h2>Shopping as</h2>
+    <label class="sr" for="who">Your Minecraft name</label>
+    <input id="who" type="text" placeholder="Minecraft username" maxlength="16" autocomplete="off" spellcheck="false">
+    <p id="whoMsg" class="hint" aria-live="polite">Type it to see your upgrade price.</p>
+    <select id="have" hidden aria-hidden="true"><option value="-1">None</option></select>
   </div>
+  <div class="box" id="cart">
+    <h2>Cart</h2>
+    <div id="order" aria-live="polite">
+      <ul id="sum"></ul>
+      <p class="empty">Nothing here yet.</p>
+      <div class="totalrow"><span>Total</span><span id="total"></span></div>
+      <input id="user" type="hidden">
+      <p id="msg" role="alert"></p>
+      <button class="btn" id="go" type="button">Checkout</button>
+      <button class="linkbtn" id="clear" type="button">Empty cart</button>
+    </div>
+  </div>
+</aside>
 </div>
 
-<footer>
-  <div class="wrap">
-    <span>VelkarisRPG is not affiliated with Mojang or Microsoft. Purchases are digital and delivered in game.</span>
-    <span>Questions? Ask staff on the server.</span>
-  </div>
-</footer>
+<footer><p>Secure payment by Stripe. Join the server once so your purchase can find you. Questions? Ask staff on the server.</p>VelkarisRPG is not affiliated with Mojang or Microsoft. Purchases are digital and delivered in game.</footer>
 
 <script>
 /* ---- CONFIG: edit these, nothing else needed ---- */
@@ -438,26 +353,11 @@ const SKINS = [
 const CUSTOM_PRICE=39.99;
 const cart={custom:false,rank:null,auras:new Set(),skins:new Set(),boost:null,plus:false,pass:false,donate:0};
 
-/* strata art */
-(function(){
-  const g=$('#strata'),cols=[
-    'oklch(0.3 0.04 205)','oklch(0.26 0.04 205)','oklch(0.34 0.04 200)','oklch(0.23 0.035 210)'];
-  const ores=['oklch(0.88 0.21 128)','oklch(0.76 0.19 30)','oklch(0.85 0.12 205)','oklch(0.92 0.1 95)','oklch(0.72 0.17 160)'];
-  let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  for(let i=0;i<14*12;i++){
-    const el=document.createElement('i');
-    const ore=r()<0.16;
-    el.style.background=ore?ores[Math.floor(r()*ores.length)]:cols[Math.floor(r()*cols.length)];
-    el.style.animationDelay=(i%14*18+Math.floor(i/14)*40)+'ms';
-    g.appendChild(el);
-  }
-})();
-
 /* ranks table */
 (function(){
   const t=$('#rt'),have=$('#have');
   // ladder of rank tiles: each one a little taller than the one before
-  $('#ladder').innerHTML=RANKS.map((k,i)=>`<article class="rk${i==6?' best':''}" style="--c:${k.c};min-height:${300+i*24}px"><img src="img/rank-${k.id}.webp" alt="${k.name} rank emblem" loading="lazy"><h3 class="sr">${k.name}</h3><div class="m">${k.mult}<small>coins and XP</small></div><div class="price" id="lp${i}"></div><button class="pick" type="button" data-i="${i}" aria-pressed="false">Select</button></article>`).join('');
+  $('#ladder').innerHTML=RANKS.map((k,i)=>`<article class="rk${i==6?' best':''}" style="--c:${k.c}"><img src="img/rank-${k.id}.webp" alt="${k.name} rank emblem" loading="lazy"><h3 class="sr">${k.name}</h3><div class="m">${k.mult}<small>coins and XP</small></div><ul><li>Sack ${k.sack}</li><li>${k.crates} daily lootboxes</li><li>${k.list} bazaar listings</li>${FEATURES.filter(f=>f[1]===i).map(f=>`<li>${f[0]}</li>`).join("")}${i?`<li>+ everything in ${RANKS[i-1].name}</li>`:""}</ul><div class="price" id="lp${i}"></div><button class="pick" type="button" data-i="${i}" aria-pressed="false">Add to cart</button></article>`).join('');
   RANKS.forEach((k,i)=>have.add(new Option(k.name,i)));
   const head='<thead><tr><th scope="col"></th>'+RANKS.map((k,i)=>`<th scope="col" class="${i==6?'top':''}"><span class="tag" style="color:${k.c}"><img src="img/rank-${k.id}.webp" alt="${k.name}" height="30"></span></th>`).join('')+'</tr></thead>';
   const val=(label,key,fmt=x=>x)=>`<tr><th scope="row">${label}</th>${RANKS.map((k,i)=>`<td class="${i==6?'top':''}">${fmt(k[key])}</td>`).join('')}</tr>`;
@@ -467,13 +367,13 @@ const cart={custom:false,rank:null,auras:new Set(),skins:new Set(),boost:null,pl
     val('Sack capacity bonus','sack')+
     val('Daily reward lootboxes','crates')+
     val('Bazaar listings','list')+
-    feats+'</tbody><tfoot><tr><td></td>'+RANKS.map((k,i)=>`<td class="${i==6?'top':''}"><div class="price" id="p${i}"></div><button class="pick" type="button" data-i="${i}" aria-pressed="false">Select</button></td>`).join('')+'</tr></tfoot>');
+    feats+'</tbody><tfoot><tr><td></td>'+RANKS.map((k,i)=>`<td class="${i==6?'top':''}"><div class="price" id="p${i}"></div><button class="pick" type="button" data-i="${i}" aria-pressed="false">Add to cart</button></td>`).join('')+'</tr></tfoot>');
   const price=i=>{const h=+have.value;if(i<=h)return null;return +(RANKS[i].price-(h>=0?RANKS[h].price:0)).toFixed(2)};
   function paint(){
     RANKS.forEach((k,i)=>{
       const p=price(i),txt=p==null?'<small>Owned</small>':money(p)+(+have.value>=0?'<small>upgrade</small>':'');
       $('#p'+i).innerHTML=txt;$('#lp'+i).innerHTML=txt;
-      document.querySelectorAll(`.pick[data-i="${i}"]`).forEach(b=>{b.disabled=p==null;b.style.opacity=p==null?.35:1;b.setAttribute('aria-pressed',cart.rank===i&&p!=null)});
+      document.querySelectorAll(`.pick[data-i="${i}"]`).forEach(b=>{b.disabled=p==null;b.textContent=p==null?'Owned':cart.rank===i?'Added':'Add to cart';b.setAttribute('aria-pressed',cart.rank===i&&p!=null)});
     });
     if(cart.rank!=null&&price(cart.rank)==null)cart.rank=null;
     update();
@@ -486,14 +386,14 @@ const cart={custom:false,rank:null,auras:new Set(),skins:new Set(),boost:null,pl
 })();
 
 /* auras */
-$('#aurasGrid').innerHTML=AURAS.map(a=>`<div class="aura"><div class="orb" style="color:${a.c}" aria-hidden="true">${a.g}</div><h3>${a.n}</h3><div class="big" style="color:${a.c}">${a.big}<small style="font:400 .8rem var(--body);color:var(--mute)"> ${a.sub}</small></div><p>${a.d}</p><div class="price">${money(a.p)}</div><button class="pick" type="button" data-a="${a.id}" aria-pressed="false">Select</button></div>`).join('');
+$('#aurasGrid').innerHTML=AURAS.map(a=>`<div class="aura"><div class="orb" style="color:${a.c}" aria-hidden="true">${a.g}</div><h3>${a.n}</h3><div class="big" style="color:${a.c}">${a.big}<small style="font:400 .8rem var(--body);color:var(--mute)"> ${a.sub}</small></div><p>${a.d}</p><div class="price">${money(a.p)}</div><button class="pick" type="button" data-a="${a.id}" aria-pressed="false">Add to cart</button></div>`).join('');
 $('#aurasGrid').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;
   const id=b.dataset.a;cart.auras.has(id)?cart.auras.delete(id):cart.auras.add(id);
   document.querySelectorAll('#aurasGrid .pick').forEach(x=>x.setAttribute('aria-pressed',cart.auras.has(x.dataset.a)));update()});
 
 /* skins */
 $('#skinsGrid').innerHTML=SKINS.map(k=>{const g='linear-gradient(90deg,'+k.c.concat(k.c[0]).join(',')+')';
-  return `<div class="skin${k.top?' top':''}"><img class="shot" src="img/skins/${k.id}.png" alt="${k.n} skin worn by a player: custom helmet head and armor in its colors" width="300" height="420" loading="lazy"><div class="fade" style="background-image:${g}" aria-hidden="true"></div><span class="tag">${k.top?'Mythic skin':'Skin'}</span><h3>${k.n}</h3><p>${k.d}</p><div class="price">${money(k.p)}</div><button class="pick" type="button" data-k="${k.id}" aria-pressed="false">Select</button></div>`}).join('')+`<div class="skin top"><svg class="brush" viewBox="0 0 300 420" role="img" aria-label="A paintbrush: your own custom skin"><defs><linearGradient id="bh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#4a2e14"/></linearGradient><linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset=".35" stop-color="#ffd23b"/><stop offset=".7" stop-color="#3bff7a"/><stop offset="1" stop-color="#3b8bff"/></linearGradient></defs><g transform="rotate(38 150 210)"><rect x="132" y="40" width="36" height="170" rx="16" fill="url(#bh)"/><rect x="128" y="206" width="44" height="46" rx="4" fill="#c9ced8"/><rect x="128" y="216" width="44" height="5" fill="#8d94a3"/><rect x="128" y="232" width="44" height="5" fill="#8d94a3"/><path d="M128 252h44c4 26-2 58-22 86-20-28-26-60-22-86z" fill="url(#bt)"/></g><circle cx="70" cy="360" r="9" fill="#ff3b3b"/><circle cx="100" cy="380" r="7" fill="#ffd23b"/><circle cx="235" cy="70" r="8" fill="#3b8bff"/><circle cx="210" cy="95" r="5" fill="#3bff7a"/></svg><div class="fade" style="background-image:linear-gradient(90deg,#ff3b3b,#ffd23b,#3bff7a,#3b8bff,#b04cff,#ff3b3b)" aria-hidden="true"></div><span class="tag">Custom · only for you</span><h3>Custom Skin</h3><p>Your own skin, made by hand with you: your helmet, your colors, your fade, your weapon look. Only for the player who buys it.</p><p class="note"><strong>Important:</strong> after you pay, talk to the owner (Discord ticket or in game) to tell them what you want.</p><div class="price">${money(CUSTOM_PRICE)}</div><button type="button" class="pick" id="customPick" aria-pressed="false">Create a custom skin</button></div>`;
+  return `<div class="skin${k.top?' top':''}"><img class="shot" src="img/skins/${k.id}.png" alt="${k.n} skin worn by a player: custom helmet head and armor in its colors" width="300" height="420" loading="lazy"><div class="fade" style="background-image:${g}" aria-hidden="true"></div><span class="tag">${k.top?'Mythic skin':'Skin'}</span><h3>${k.n}</h3><p>${k.d}</p><div class="price">${money(k.p)}</div><button class="pick" type="button" data-k="${k.id}" aria-pressed="false">Add to cart</button></div>`}).join('')+`<div class="skin top"><svg class="brush" viewBox="0 0 300 420" role="img" aria-label="A paintbrush: your own custom skin"><defs><linearGradient id="bh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#4a2e14"/></linearGradient><linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b3b"/><stop offset=".35" stop-color="#ffd23b"/><stop offset=".7" stop-color="#3bff7a"/><stop offset="1" stop-color="#3b8bff"/></linearGradient></defs><g transform="rotate(38 150 210)"><rect x="132" y="40" width="36" height="170" rx="16" fill="url(#bh)"/><rect x="128" y="206" width="44" height="46" rx="4" fill="#c9ced8"/><rect x="128" y="216" width="44" height="5" fill="#8d94a3"/><rect x="128" y="232" width="44" height="5" fill="#8d94a3"/><path d="M128 252h44c4 26-2 58-22 86-20-28-26-60-22-86z" fill="url(#bt)"/></g><circle cx="70" cy="360" r="9" fill="#ff3b3b"/><circle cx="100" cy="380" r="7" fill="#ffd23b"/><circle cx="235" cy="70" r="8" fill="#3b8bff"/><circle cx="210" cy="95" r="5" fill="#3bff7a"/></svg><div class="fade" style="background-image:linear-gradient(90deg,#ff3b3b,#ffd23b,#3bff7a,#3b8bff,#b04cff,#ff3b3b)" aria-hidden="true"></div><span class="tag">Custom · only for you</span><h3>Custom Skin</h3><p>Your own skin, made by hand with you: your helmet, your colors, your fade, your weapon look. Only for the player who buys it.</p><p class="note"><strong>Important:</strong> after you pay, talk to the owner (Discord ticket or in game) to tell them what you want.</p><div class="price">${money(CUSTOM_PRICE)}</div><button type="button" class="pick" id="customPick" aria-pressed="false">Create a custom skin</button></div>`;
 $('#skinsGrid').addEventListener('click',e=>{const b=e.target.closest('.pick[data-k]');if(!b)return;
   const id=b.dataset.k;cart.skins.has(id)?cart.skins.delete(id):cart.skins.add(id);
   document.querySelectorAll('#skinsGrid .pick[data-k]').forEach(x=>x.setAttribute('aria-pressed',cart.skins.has(x.dataset.k)));update()});
@@ -532,17 +432,23 @@ function lines(){
   return L;
 }
 function update(){
-  const L=lines(),o=$('#order');
-  o.classList.toggle('on',L.length>0);
-  $('#sum').innerHTML=L.map(x=>`<b>${x.n}</b> ${money(x.p)}${x.month?' /month':''}`).join(' &nbsp;+&nbsp; ');
-  $('#total').textContent=money(L.reduce((s,x)=>s+x.p,0));
+  const L=lines(),total=money(L.reduce((t,x)=>t+x.p,0));
+  $('#order').classList.toggle('on',L.length>0);
+  $('#sum').innerHTML=L.map(x=>`<li><span>${x.n}</span><b>${money(x.p)}${x.month?' /mo':''}</b><button type="button" data-rm="${x.id}" aria-label="Remove ${x.n}">×</button></li>`).join('');
+  $('#total').textContent=total;$('#total2').textContent=total;$('#count').textContent=L.length;
 }
+// removing a line presses the same button that added it
+$('#sum').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;
+  const [kind,v]=b.dataset.rm.split(':');
+  if(kind==='donate'){cart.donate=0;document.querySelectorAll('.give .opt').forEach(x=>x.setAttribute('aria-pressed','false'));$('#donMsg').textContent='';update();return}
+  const el={rank:`#ladder .pick[data-i="${RANKS.findIndex(r=>r.id===v)}"]`,aura:`[data-a="${v}"]`,skin:`[data-k="${v}"]`,custom:'#customPick',booster:`[data-b="${BOOST.findIndex(x=>x.d+'d'===v)}"]`,pass:'#passPick',sub:'#plusPick'}[kind];
+  $(el).click()});
 $('#clear').onclick=()=>{cart.custom=false;$('#customPick').textContent='Create a custom skin';cart.rank=null;cart.auras.clear();cart.skins.clear();cart.boost=null;cart.plus=false;cart.pass=false;cart.donate=0;$('#donAmt').value='';$('#donMsg').textContent='';
   document.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed','false'));update()};
 $('#go').onclick=async()=>{
   try{sessionStorage.vkc=cart.custom?'1':''}catch(e){}
   const u=$('#user').value.trim(),m=$('#msg');
-  if(!/^[A-Za-z0-9_]{3,16}$/.test(u)){m.textContent='Enter your Minecraft username (3 to 16 letters, numbers or underscore).';m.style.display='block';$('#user').focus();return}
+  if(!/^[A-Za-z0-9_]{3,16}$/.test(u)){m.textContent='Enter your Minecraft username (3 to 16 letters, numbers or underscore).';m.style.display='block';$('#who').focus();return}
   m.style.display='none';
   const b=$('#go');b.disabled=true;b.textContent='Opening payment...';
   try{
@@ -572,10 +478,10 @@ $('#go').onclick=async()=>{
   // auras you already have cannot be bought again
   const ownAuras=list=>{const all=list.includes('all');
     document.querySelectorAll('#aurasGrid .pick').forEach(b=>{const o=all||list.includes(b.dataset.a);
-      b.disabled=o;b.style.opacity=o?.35:1;b.textContent=o?'Owned':'Select';
+      b.disabled=o;b.textContent=o?'Owned':'Add to cart';
       if(o&&cart.auras.delete(b.dataset.a))b.setAttribute('aria-pressed','false')});
     document.querySelectorAll('#skinsGrid .pick[data-k]').forEach(b=>{const o=list.includes('s_'+b.dataset.k);
-      b.disabled=o;b.style.opacity=o?.35:1;b.textContent=o?'Owned':'Select';
+      b.disabled=o;b.textContent=o?'Owned':'Add to cart';
       if(o&&cart.skins.delete(b.dataset.k))b.setAttribute('aria-pressed','false')});update()};
   const sync=(from,to)=>from.addEventListener('input',()=>{to.value=from.value;clearTimeout(tm);tm=setTimeout(()=>look(from.value.trim()),450)});
   sync(who,usr);sync(usr,who);
@@ -590,6 +496,12 @@ if(CONFIG.portalUrl)$('#cancelNote').innerHTML='<a href="'+CONFIG.portalUrl+'" t
   try{if(q.has('paid')&&sessionStorage.vkc){n.textContent='Payment received, thank you! Custom Skin: now talk to the owner (Discord ticket or in game) and tell them what you want.';sessionStorage.vkc=''}}catch(e){}
   document.body.append(n);setTimeout(()=>n.remove(),12000);history.replaceState(null,'',location.pathname)})();
 $('#plusPick').onclick=e=>{cart.plus=!cart.plus;e.currentTarget.setAttribute('aria-pressed',cart.plus);e.currentTarget.textContent=cart.plus?'Added':'Add VELKARIS+';update()};
+const show=()=>{const h=location.hash.slice(1);if(h==='cart'||h==='content')return;
+  const v=[...document.querySelectorAll('[data-view]')].find(x=>x.id===h)||$('#home');
+  document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===v));
+  document.querySelectorAll('.tabs a').forEach(a=>a.dataset.tab===v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if($('.tabs').getBoundingClientRect().top<=0)$('.shell').scrollIntoView()};
+addEventListener('hashchange',show);history.scrollRestoration='manual';show();update();
 $('#ipText').textContent=CONFIG.ip;
 $('#ip').onclick=async()=>{try{await navigator.clipboard.writeText(CONFIG.ip);const s=$('#ipText'),o=s.textContent;s.textContent='Copied';setTimeout(()=>s.textContent=o,1400)}catch(e){}};
 </script>
